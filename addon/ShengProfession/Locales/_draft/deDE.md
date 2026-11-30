@@ -50,7 +50,7 @@
 `　任務「%s」`｜`, quest: %s`｜`, Quest: %s`
 `下一階 %s：%s%s`｜`Next rank %s: %s%s`｜`Nächster Rang %s: %s%s`
 `已是大師`｜`Already Artisan`｜`Bereits Fachmann`
-`下一階：任一訓練師（10 級、技能 50）`｜`Next rank: any trainer (level 10, skill 50)`｜`Nächster Rang: beliebiger Lehrer (Stufe 10, Fertigkeit 50)`
+`下一階：任一訓練師（10 級、技能 50），同一個視窗順便學下一段要做的配方`｜`Next rank: any trainer (level 10, skill 50), and learn the next recipes in the same window`｜`Nächster Rang: beliebiger Lehrer (Stufe 10, Fertigkeit 50); lerne im selben Fenster gleich die nächsten Rezepte`
 `去`｜`Go`｜`Los`
 `沒有資料`｜`no data`｜`keine Daten`
 `沒偵測到專業`｜`No professions detected`｜`Keine Berufe gefunden`

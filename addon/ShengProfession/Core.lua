@@ -1245,7 +1245,7 @@ local function refreshImpl()
         r.name:SetText(string.format("%s %d/%d", p.name, sk.cur, sk.max))
         nameW = math.max(nameW, measure(r.name))
         local tr, low, R, short = rankText(p.key, sk)
-        r.full = tr or (sk.max >= 300 and L["已是大師"]) or (sk.max <= 75 and L["下一階：任一訓練師（10 級、技能 50）"]) or ""
+        r.full = tr or (sk.max >= 300 and L["已是大師"]) or (sk.max <= 75 and L["下一階：任一訓練師（10 級、技能 50），同一個視窗順便學下一段要做的配方"]) or ""
         r.short, r.R = short, R
         r.ready = tr and not low and sk.cur >= R.skill
         shown[i] = r
@@ -2244,7 +2244,7 @@ SlashCmdList.PROFLEVEL = function(input)
           local a = R and R.at[1]
           local where = (a and a.map) and string.format(L["　"] .. "|cffffff00|Hworldmap:%d:%d:%d|h[%s %.1f, %.1f]|h|r", a.map, math.floor(a.x * 100 + 0.5), math.floor(a.y * 100 + 0.5), loc(a, "place"), a.x, a.y) or ""
           local line = tr and ((low and "|cff808080" or "") .. tr .. (low and "|r" or "") .. where)
-            or (sk.max >= 300 and L["已是大師"]) or (sk.max <= 75 and L["下一階：任一訓練師（10 級、技能 50）"]) or L["沒有資料"]
+            or (sk.max >= 300 and L["已是大師"]) or (sk.max <= 75 and L["下一階：任一訓練師（10 級、技能 50），同一個視窗順便學下一段要做的配方"]) or L["沒有資料"]
           msg(string.format("%s %d/%d", p.name, sk.cur, sk.max) .. L["　"] .. line)
         end
       end

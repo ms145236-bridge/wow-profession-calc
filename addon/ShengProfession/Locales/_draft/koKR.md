@@ -50,7 +50,7 @@
 `　任務「%s」`｜`, quest: %s`｜`, 퀘스트: %s`
 `下一階 %s：%s%s`｜`Next rank %s: %s%s`｜`다음 등급 %s: %s%s`
 `已是大師`｜`Already Artisan`｜`이미 전문 등급`
-`下一階：任一訓練師（10 級、技能 50）`｜`Next rank: any trainer (level 10, skill 50)`｜`다음 등급: 아무 전문 기술 전문가 (10 레벨, 숙련도 50)`
+`下一階：任一訓練師（10 級、技能 50），同一個視窗順便學下一段要做的配方`｜`Next rank: any trainer (level 10, skill 50), and learn the next recipes in the same window`｜`다음 등급: 아무 전문 기술 전문가 (10 레벨, 숙련도 50), 같은 창에서 다음 제조법도 함께 배우세요`
 `去`｜`Go`｜`이동`
 `沒有資料`｜`no data`｜`데이터 없음`
 `沒偵測到專業`｜`No professions detected`｜`감지된 전문 기술 없음`
