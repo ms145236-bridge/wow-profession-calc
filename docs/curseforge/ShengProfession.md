@@ -32,6 +32,7 @@ Answers the usual profession questions: what is worth crafting, what leveling wi
 
 **Leveling**
 - Picks the cheapest leveling route from current Auctionator prices and lists each step and how many to craft.
+- Recipes sold only by the other faction's vendors are marked "Neutral auction house".
 - Steps that need a vendor-sold pattern name the nearest vendor that sells it.
 - Shows the total cost and what the crafted items sell back for; intermediate materials can be broken down into raw materials.
 - Materials tab with the full shopping list.
@@ -42,7 +43,7 @@ Answers the usual profession questions: what is worth crafting, what leveling wi
 - Tracking reminder: turns on Find Minerals / Find Herbs when you forget, or shows a small icon by the minimap to click.
 
 **Recommended gathering routes**
-- Horde Mining, Herbalism and dual-gathering loops (41 routes), matched to your current skill.
+- Mining, Herbalism and dual-gathering loops for both factions (41 Horde and 41 Alliance routes), matched to your current skill.
 - Pick one to draw the full loop on the world map and a trail on the minimap; the selected route has a **Go** button that sets a waypoint to its start.
 - Tooltips show suggested character level, skill range, yields, lap time and danger spots.
 
@@ -109,6 +110,7 @@ Answers the usual profession questions: what is worth crafting, what leveling wi
 
 **衝級**
 - 依目前 Auctionator 價格挑最省的衝級路線，列出每一段做什麼、做幾次。
+- 配方只有另一陣營商人賣時，標示「中立拍賣行」。
 - 要跟商人買圖樣的步驟，會寫最近哪個商人有賣。
 - 算出總花費和成品賣掉能回收多少；中間材料可以拆成原材料比價。
 - 「材料」頁列出完整購物清單。
@@ -119,7 +121,7 @@ Answers the usual profession questions: what is worth crafting, what leveling wi
 - 採集追蹤提醒：忘了開尋找礦物／尋找草藥時自動開啟，或在小地圖旁出現小圖示讓你點。
 
 **推薦採集路線**
-- 部落採礦、採草、雙採路線共 41 條，依你目前的點數推薦。
+- 部落、聯盟各 41 條採礦、採草、雙採路線，依你目前的點數推薦。
 - 選一條就在世界地圖畫出整圈、小地圖畫出路徑；選中的路線那列有**去**，設導航點到起點。
 - 滑鼠提示列出建議等級、技能範圍、產出、一圈時間與危險地點。
 

@@ -1,7 +1,7 @@
 **專案名稱：** 阿聖練等幫手 ShengLeveling
 **授權（License）：** GPL-3.0（路線資料使用 Questie／QuestieDB 的資料，必須是 GPL-3.0）
 **系列：** 阿聖 Sheng（另有 阿聖治療幫手 ShengHealing、阿聖專業幫手 ShengProfession）
-**摘要（Summary，一行）：** 魔獸世界：永恆部落與聯盟 1–60 練等路線：一次只顯示一步，任務一變就自動對齊，自動接交、選怪巨集、地圖標點與導航，照著走就能升級。
+**摘要（Summary，一行）：** 魔獸世界：永恆部落與聯盟 1–60 練等路線：一次只顯示一步，任務一變就自動對齊，自動接交、選怪巨集、地圖標點與導航，另有刷怪賺錢分頁。
 **分類：** Quests & Leveling、Map & Minimap
 **語言：** 英文（enUS）、繁體中文（zhTW），依遊戲語言自動切換
 **選用相依（Optional dependency）：** Questie（地圖標點）、WaypointUI（箭頭導航）
@@ -48,6 +48,13 @@ Horde and Alliance 1–60 leveling route. No guide to look up, no guessing where
 - Inside a dungeon, only that dungeon's quests are shown, each with a line saying where it is and how to get there; the tooltip shows the kill order.
 - Quests turned in inside the dungeon show who to hand them to; after you leave, ready dungeon turn-ins nearby are suggested as detours.
 - Dungeons with all quests turned in are marked Done.
+- Click a dungeon quest to point the arrow and the Quest Target macro at its NPC or mobs; both return to the route once you accept, finish or turn it in.
+
+**Farm tab**
+- 161 grinding spots for leveling while making gold, levels 1–60, sorted by gold and XP per hour (gold only at 60). Pick a level band and sort at the top.
+- Click a spot to point the arrow at the densest spawn and set the Quest Target macro to that mob.
+- Income counts coin, gray vendor trash, BoE greens/blues and the most valuable drops; Auctionator scans give your realm's prices.
+- Caster and ranged mobs are tagged, with abilities that make AoE pulls harder (fear, flee, call for help…).
 
 **Settings**
 - Size, width, font size and fade on the main page; opacity, pin details and positions under Advanced. Hover a setting to see what it does.
@@ -120,6 +127,13 @@ Horde and Alliance 1–60 leveling route. No guide to look up, no guessing where
 - 進副本後只顯示該副本的任務，每一步寫在副本哪裡、怎麼走；滑鼠提示寫打的順序。
 - 副本內回報的任務寫交給誰；出本後附近可交的副本任務會順路提示。
 - 任務都交完的副本標示「已完成」。
+- 點一個副本任務，箭頭和「任務目標」巨集都換成那個任務的 NPC 或怪；接到、做完或交掉後回到路線。
+
+**刷怪分頁**
+- 161 個邊練等邊賺錢的打怪點，涵蓋 1–60 級，照每小時金幣和經驗排序（60 級只看金幣）；最上面可以選等級區間和排序。
+- 點一個點，箭頭指到怪最密集的地方，「任務目標」巨集換成那種怪。
+- 收入算進掉錢、灰色雜物賣店、裝綁綠藍裝和最值錢的掉落；有 Auctionator 掃描就用你伺服器的價格。
+- 施法怪、遠程怪會標出來，並列出恐懼、逃跑、叫人等讓群拉變難的技能。
 
 **設定**
 - 主頁面調大小、寬度、字體和淡出；透明度、標點細項和位置收在「進階」。滑鼠移到設定上會顯示說明。
