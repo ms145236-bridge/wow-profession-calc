@@ -1,6 +1,6 @@
--- 由 tools/recipes-data.mjs 從 wago.tools 的 WoW Forever 1.60.1.71309 遊戲檔產生（加上 HOTFIX 覆蓋），請勿手改。
+-- 由 tools/recipes-data.mjs 從 wago.tools 的 WoW Forever 1.60.1.71346 遊戲檔產生（加上 HOTFIX 覆蓋），請勿手改。
 -- [法術] = { 專業, 產物（0＝附魔這類沒有產物）, 一次做幾個, 材料, 數量, 材料, 數量 ... }
-ShengProfession_RecipesBuild = "1.60.1.71309"
+ShengProfession_RecipesBuild = "1.60.1.71346"
 ShengProfession_Recipes = {
   [818] = { "cooking", 0, 1, 4470, 1 },
   [2149] = { "leatherworking", 2302, 1, 2318, 2, 2320, 1 },
