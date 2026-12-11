@@ -739,8 +739,8 @@ local function recipeName(q, rec)
   return (rec and rec.name) or (q and q.name) or "?"
 end
 
--- 佇列：db.queue = { { prof, id（配方，可能還不知道）, out（產物）, name, count } }
-local function queueAdd(prof, id, out, name, count)
+-- 佇列：db.queue = { { prof, id（配方，可能還不知道）, out（產物）, name, count, til（做到技能這麼高才算完，次數只是估計） } }
+local function queueAdd(prof, id, out, name, count, til)
   for i, q in ipairs(db.queue) do
     if q.prof == prof and ((id and q.id == id) or (out and q.out == out)) then
       q.count = q.count + count
@@ -749,7 +749,7 @@ local function queueAdd(prof, id, out, name, count)
       return
     end
   end
-  if count > 0 then table.insert(db.queue, { prof = prof, id = id, out = out, name = name, count = count }) end
+  if count > 0 then table.insert(db.queue, { prof = prof, id = id, out = out, name = name, count = count, til = til }) end
 end
 
 local function findRecipe(prof, out)
@@ -790,7 +790,7 @@ local function queueRoute()
     if n > 0 then
       local out = s.k == "i" and s.id or nil
       local id = (s.k == "s" and s.id) or findRecipe(current.prof.key, out)
-      queueAdd(current.prof.key, id, out, (info(s.k, s.id)), n); added = added + 1
+      queueAdd(current.prof.key, id, out, (info(s.k, s.id)), n, s.n and r.extraCrafts[i] == 0 and s.t or nil); added = added + 1
     end
   end
   if added > 0 then flashLabel("route", L["已加入"]) end
@@ -926,14 +926,24 @@ local function craftNext()
   flashNote(string.format(L["佇列裡沒有%s要做的東西"], p.name))
 end
 
--- 做完一次就從佇列扣掉
+-- 做完一次就從佇列扣掉；有 til 的做完估計次數還沒升到就留 1 次，技能到了才移掉（dropReached）
 local function onCrafted(spellID)
   for i, q in ipairs(db.queue) do
     if q.id == spellID then
       q.count = q.count - 1
+      local sk = q.til and learnedProfs()[q.prof]
+      if q.count <= 0 and sk and sk.cur < q.til then q.count = 1 end
       if q.count <= 0 then table.remove(db.queue, i) end
       return true
     end
+  end
+end
+local function dropReached()
+  local learned = learnedProfs()
+  for i = #db.queue, 1, -1 do
+    local q = db.queue[i]
+    local sk = q.til and learned[q.prof]
+    if sk and sk.cur >= q.til then table.remove(db.queue, i) end
   end
 end
 
@@ -1985,6 +1995,7 @@ local function buildFrame()
           table.insert(mats, string.format("%s ×%d", nm, math.ceil(e.n * m[2] / s.c)))
         end
         if #mats > 0 then GameTooltip:AddLine(L["材料："] .. table.concat(mats, L["、"]), 1, 1, 1, true) end
+        if s.n and e.extra == 0 then GameTooltip:AddLine(string.format(L[s.n], math.ceil(e.n * s.m[1][2] / s.c)), 1, .62, .42, true) end
         if e.val then GameTooltip:AddLine(string.format(L["做出來的成品賣掉約可回本 %s（已扣 5%% 手續費、扣掉後面步驟會用掉的）"], money(e.val)), .6, 1, .6, true) end
         local st = s.k == "i" and ahStats(s.id)
         if st then GameTooltip:AddLine(string.format(L["拍賣場：最近一次在架 %d 個；最近 14 天有 %d 天看到"], st.last, st.days), .55, .75, 1, true) end
@@ -2412,6 +2423,7 @@ ev:SetScript("OnEvent", function(_, e, a1, ...)
     safe("信箱", scanMail)
     if frame and frame:IsShown() then ProfLevel_Refresh() end
   elseif REFRESH_EVENTS[e] then
+    if (e == "SKILL_LINES_CHANGED" or e == "CHAT_MSG_SKILL") and db then dropReached() end
     if e == "BAG_UPDATE_DELAYED" and MerchantFrame and MerchantFrame:IsShown() then safe("商人", merchantUpdate) end
     if frame and frame:IsShown() then ProfLevel_Refresh() end
   end

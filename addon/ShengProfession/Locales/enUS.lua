@@ -167,6 +167,7 @@ NS.locales.enUS = {
   ["材料："] = "Materials: ",
   ["直接買每個 %s，自己做每個 %s"] = "Buy: %s each, craft: %s each",
   ["做 %d 次"] = "Crafts: %d",
+  ["約 %d 塊，到 149 還沒升就每次補 5 塊"] = "About %d cloth; still 149? Add 5 per craft",
   ["（其中 %d 次是多做的，留給後面步驟當材料）"] = " (%d extra, used as materials in later steps)",
   ["做出來的成品賣掉約可回本 %s（已扣 5%% 手續費、扣掉後面步驟會用掉的）"] = "Selling the results returns about %s (after the 5%% AH cut, minus what later steps use)",
   ["拍賣場：最近一次在架 %d 個；最近 14 天有 %d 天看到"] = "AH: %d listed in the last scan; seen on %d of the last 14 days",

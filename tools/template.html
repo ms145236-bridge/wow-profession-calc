@@ -387,9 +387,10 @@ function render(){
     const si = segOf(lo);
     if (si !== segIdx) { segIdx = si; html += `<tr class="seg"><td colspan="5"><b>${Math.max(segs[si][0],S)}–${Math.min(segs[si][1],T)}</b>${hasScan ? `　材料約 ${money(segCost[si])}${segMiss[si]?'<span class="na">（部分沒價格）</span>':''}` : ''}</td></tr>`; }
     const extra = r.extraCrafts[i] ? `<span class="note">其中 ${r.extraCrafts[i]} 次是多做的，留給後面步驟當材料</span>` : '';
+    const est = s.n && !r.extraCrafts[i] ? `<span class="note">${s.n.replace('%d', Math.ceil(n*s.m[0][1]/s.c))}</span>` : '';
     const reag = s.m.map(([rid,q])=>{ const [nm,,ic]=info('i',rid); const k=Math.ceil(n*q/s.c); return `<span class="rg" title="${nm} ×${k}">${link('i',rid,`<span class="ic sm" style="background-image:url(${iconUrl(ic)})"></span>`)}<b>${k}</b></span>`; }).join('');
     const diff = s.d.map((v,j)=>`<span class="d${j}">${v}</span>`).join('');
-    html += `<tr><td class="lv">${hi>lo?`${lo}–${hi}`:'—'}</td><td>${itemCell(s.k,s.id,srcName(s.src))}</td><td class="times">×${n}${extra}</td><td class="hide-m"><div class="reag">${reag}</div></td><td class="hide-m diff">${diff}</td></tr>`;
+    html += `<tr><td class="lv">${hi>lo?`${lo}–${hi}`:'—'}</td><td>${itemCell(s.k,s.id,srcName(s.src))}</td><td class="times">×${n}${extra}${est}</td><td class="hide-m"><div class="reag">${reag}</div></td><td class="hide-m diff">${diff}</td></tr>`;
   });
   $('steps').innerHTML = html || `<tr><td colspan="5" class="empty">這個範圍沒有需要製作的步驟</td></tr>`;
 

@@ -25,7 +25,9 @@ const HOTFIX = {
   1270633: [[6889, 1], [2678, 1]], // Skywall Souffle：小蛋 ×1、甜香料
   1270635: [[2675, 1], [2678, 1]], // Pincer Bites：蟹爪、甜香料
 };
-for (const [id, m] of Object.entries(HOTFIX)) mats.set(id, m);
+// 12/08 官方熱修大砍材料（191 個配方）：wago.tools 熱修紀錄 push 114720 的 SpellReagents 整理成 recipes-hotfix-1208.json
+const HOTFIX_1208 = JSON.parse(fs.readFileSync(new URL('./recipes-hotfix-1208.json', import.meta.url), 'utf8'));
+for (const [id, m] of Object.entries({ ...HOTFIX, ...HOTFIX_1208 })) mats.set(id, m);
 const made = new Map();
 for (const e of effects.filter(e => e.Effect === '24' && e.DifficultyID === '0').sort((a, b) => a.EffectIndex - b.EffectIndex))
   if (!made.has(e.SpellID)) made.set(e.SpellID, [+e.EffectItemType, Math.max(1, Math.round(+e.EffectBasePointsF))]);

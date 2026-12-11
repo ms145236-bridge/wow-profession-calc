@@ -58,7 +58,7 @@ for (const [prof, vs] of Object.entries(D.variants)) {
     for (const s of v.steps) {
       const mats = s.m.map(([r, n]) => `{ ${r}, ${n} }`).join(', ');
       const diff = (s.d || []).map(x => q(String(x))).join(', ');
-      out.push(`          { f = ${s.f}, t = ${s.t}, k = ${q(s.k)}, id = ${s.id}, src = ${q(s.src || '')}, c = ${s.c}, extra = ${s.extra || 0}, m = { ${mats} }, d = { ${diff} } },`);
+      out.push(`          { f = ${s.f}, t = ${s.t}, k = ${q(s.k)}, id = ${s.id}, src = ${q(s.src || '')}, c = ${s.c}, extra = ${s.extra || 0}, m = { ${mats} }, d = { ${diff} }${s.n ? `, n = ${q(s.n)}` : ''} },`);
     }
     out.push('        },');
     // 配方 → 用到它的步驟（網頁是 0 起算，Lua 改 1 起算）
