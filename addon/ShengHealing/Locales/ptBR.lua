@@ -118,6 +118,7 @@ HealHPS_Locales.ptBR = {
     ["（吸收）|r"] = " (absorção)|r",
     ["這一頁沒有你學會的技能。"] = "Nenhum feitiço aprendido nesta aba.",
     ["篩選"] = "Filtrar",
+    ["隱藏治療加成 0% 的等級"] = "Ocultar graus com 0% de bônus de cura",
     ["HPS、HPM 前 3"] = "Top 3 HPS / HPM",
     ["篩選後沒有技能。"] = "Nenhum feitiço após o filtro.",
     ["|cffffd100★ HPS最高|r %s 等級%d"] = "|cffffd100* Melhor HPS|r %s grau %d", ["|cff66ff66★ HPM最高|r %s 等級%d"] = "|cff66ff66* Melhor HPM|r %s grau %d",

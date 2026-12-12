@@ -118,6 +118,7 @@ HealHPS_Locales.frFR = {
     ["（吸收）|r"] = " (absorption)|r",
     ["這一頁沒有你學會的技能。"] = "Aucun sort appris dans cet onglet.",
     ["篩選"] = "Filtrer",
+    ["隱藏治療加成 0% 的等級"] = "Masquer les rangs à 0% de bonus aux soins",
     ["HPS、HPM 前 3"] = "Top 3 HPS / HPM",
     ["篩選後沒有技能。"] = "Aucun sort après filtrage.",
     ["|cffffd100★ HPS最高|r %s 等級%d"] = "|cffffd100* Meilleur HPS|r %s rang %d", ["|cff66ff66★ HPM最高|r %s 等級%d"] = "|cff66ff66* Meilleur HPM|r %s rang %d",

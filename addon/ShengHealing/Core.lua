@@ -49,7 +49,7 @@ end
 local DEFAULTS = { mode = "single", tipLevel = 3, fight = 180, anaHp = 3000, anaHit = 300, anaGap = 2, rate = "cast", sort = "hps", targets = 5, downrank = true, tip = true,
   includeCd = false, pct = nil, absorb = nil, minimapAngle = 250, minimapHide = false, oath = false, scale = 1.25, anaDetail = false,
   -- 團刷分析：人數、成員／坦克生命、坦克每次傷害與間隔、範圍每次傷害與間隔、範圍命中（0＝全員）、戰鬥長度
-  anaGroup = false, gN = 5, gHp = 3200, gTankHp = 5500, gTankHit = 400, gTankGap = 2, gAoe = 150, gAoeGap = 3, gAoeK = 0, gFight = 45, lang = "auto", top3 = false }
+  anaGroup = false, gN = 5, gHp = 3200, gTankHp = 5500, gTankHit = 400, gTankGap = 2, gAoe = 150, gAoeGap = 3, gAoeK = 0, gFight = 45, lang = "auto", top3 = false, hideZeroBonus = true }
 local LOGO = "Interface\\AddOns\\ShengHealing\\Media\\Logo"
 local db
 -- 設定：每個角色一份。任何地方用到前都先確保已經建立（不依賴事件順序）
@@ -681,7 +681,7 @@ local SORT_LABEL = { hps = "HPS", hpm = "HPM", heal = "有效量" }
 local function skillOf(r) return r.f.ids and r.f.ids[1] or r.key end
 -- raw：不套篩選（篩選選單列技能用）
 local function filterRows(rows, mode, raw)
-  local list, src = {}, { unpack(rows) }
+  local list, src, hidden = {}, { unpack(rows) }, false
   for _, r in pairs(rows.alt or {}) do src[#src + 1] = r end
   for _, r in ipairs(src) do
     local f = r.f
@@ -690,7 +690,14 @@ local function filterRows(rows, mode, raw)
     elseif r.isCd then ok = false
     elseif mode == "group" then ok = f.group or r.spread
     else ok = not f.group end
-    if ok and (raw or not db.hide[skillOf(r)]) then table.insert(list, r) end
+    if ok then
+      -- 用技能名稱旁的降級比例，不能用實際加成量（裝備沒加治療時也可能是 0）。
+      if not raw and (db.hide[skillOf(r)] or (db.hideZeroBonus and r.down == 0)) then
+        hidden = true
+      else
+        list[#list + 1] = r
+      end
+    end
   end
   if db.top3 and not raw then -- HPS 或 HPM 前 3 名
     local keep = {}
@@ -705,7 +712,7 @@ local function filterRows(rows, mode, raw)
   end
   local k = db.sort == "heal" and "shown" or db.sort
   table.sort(list, function(a, b) return a[k] > b[k] end)
-  return list
+  return list, hidden
 end
 -- 最佳 HPS、最佳 HPM（在同一類：單補跟單補比、群補跟群補比）
 local function bests(list)
@@ -721,7 +728,8 @@ end
 local function sameRow(a, b) return a and b and a.key == b.key and a.rank == b.rank end
 local function filtered()
   local rows, ctx = compute()
-  return filterRows(rows, db.mode), ctx
+  local list, hidden = filterRows(rows, db.mode)
+  return list, ctx, hidden
 end
 
 -- ── 分析：模擬一場戰鬥，看哪種補法讓坦克活著又最省藍 ─────────────────────
@@ -1713,7 +1721,7 @@ end
 local autoFit -- 定義在下面
 local function refreshImpl()
   if not frame or not frame:IsShown() then return end
-  local list, ctx = filtered()
+  local list, ctx, hidden = filtered()
   local tal = ctx.talents
   frame.talTxt = db.pct and (L["治療加成 "] .. db.pct .. L["%（手動）"]) or (#tal.found > 0 and table.concat(tal.found, L["、"]) or "")
   local o = tal.oath
@@ -1908,7 +1916,7 @@ local function refreshImpl()
     h.fs:SetText((on and ARROW or "") .. h.label) -- 箭頭放左邊，右邊緣才會跟數字對齊
     h.fs:SetTextColor(unpack(on and GOLD or DIM))
   end
-  UI.look(frame.filterBtn, (db.top3 or next(db.hide)) and "applied" or nil)
+  UI.look(frame.filterBtn, (db.top3 or hidden or next(db.hide)) and "applied" or nil)
   local bh, bm = bests(list)
   -- 最多幾列照螢幕高度（放大後不會超出螢幕），多的用滾輪捲動
   local vis = visibleRows()
@@ -1940,7 +1948,7 @@ local function refreshImpl()
     else l:Hide(); l.row = nil end
   end
   -- 底部只在沒有結果時說明（有結果時，最高的那兩格已經有星號和高亮）；多的列用滾輪捲動，右緣捲動條
-  frame.footLines = #list == 0 and { next(db.hide) and L["篩選後沒有技能。"] or L["這一頁沒有你學會的技能。"] } or not (bh and bm) and { L["目前沒有可比較的治療技能（吸收盾不參加比較）"] } or {}
+  frame.footLines = #list == 0 and { hidden and L["篩選後沒有技能。"] or L["這一頁沒有你學會的技能。"] } or not (bh and bm) and { L["目前沒有可比較的治療技能（吸收盾不參加比較）"] } or {}
   frame.foot:ClearAllPoints()
   frame.foot:SetPoint("TOPLEFT", 14, -(TOP + n * ROW_H + 10))
   autoFit()
@@ -2038,6 +2046,22 @@ local function levelTable()
   return { tank = col(2), cloth = col(3), elite = col(4), boss = col(5), solo = col(6), soloSec = col(7), big = col(8), dot = col(9), pick = col(10) }
 end
 
+local function filterEntries(rows)
+  local es = {
+    { L["隱藏治療加成 0% 的等級"], function() db.hideZeroBonus = not db.hideZeroBonus; offset = 0; HealHPS_Refresh() end, db.hideZeroBonus, true },
+    { L["HPS、HPM 前 3"], function() db.top3 = not db.top3; offset = 0; HealHPS_Refresh() end, db.top3, true },
+  }
+  local seen = {}
+  for _, r in ipairs(filterRows(rows, db.mode, true)) do
+    local k = skillOf(r)
+    if not seen[k] then
+      seen[k] = true
+      es[#es + 1] = { r.label, function() db.hide[k] = not db.hide[k] or nil; offset = 0; HealHPS_Refresh() end, not db.hide[k], true }
+    end
+  end
+  return es
+end
+
 local mmBtn -- 小地圖按鈕（建立在下面，設定面板要開關它）
 local function buildFrame()
   frame = CreateFrame("Frame", "HealHPSFrame", UIParent)
@@ -2073,21 +2097,9 @@ local function buildFrame()
     end
     HealHPS_Refresh()
   end, frame.cdModeBtn)
-  -- 篩選（分頁列右邊）：HPS／HPM 前 3、要看哪些技能；選單點了不收起來，可以連續勾
+  -- 篩選（分頁列右邊）：降級比例、HPS／HPM 前 3、要看哪些技能；選單點了不收起來，可以連續勾
   frame.filterBtn = button(frame, 0, L["篩選"], function(self)
-    UI.Menu(self, function()
-      local rows = compute()
-      local es = { { L["HPS、HPM 前 3"], function() db.top3 = not db.top3; offset = 0; HealHPS_Refresh() end, db.top3, true } }
-      local seen = {}
-      for _, r in ipairs(filterRows(rows, db.mode, true)) do
-        local k = skillOf(r)
-        if not seen[k] then
-          seen[k] = true
-          es[#es + 1] = { r.label, function() db.hide[k] = not db.hide[k] or nil; offset = 0; HealHPS_Refresh() end, not db.hide[k], true }
-        end
-      end
-      return es
-    end)
+    UI.Menu(self, function() return filterEntries(compute()) end)
   end)
   frame.filterBtn:SetPoint("TOPRIGHT", -12, -29)
   local tabLine = frame:CreateTexture(nil, "ARTWORK")
@@ -2548,7 +2560,7 @@ SlashCmdList.HEALHPS = function(input)
   elseif cmd == "debug" then
     safe("除錯指令", debugDump)
   elseif cmd == "reset" then
-    HealHPSCharDB = CopyTable(DEFAULTS); db = HealHPSCharDB; msg(L["設定已重設"])
+    HealHPSCharDB = CopyTable(DEFAULTS); db = nil; ensureDB(); msg(L["設定已重設"])
   else
     msg(L["/shps 開關視窗　/shps pct 數字|auto　/shps absorb 數字|auto　/shps targets 2-10　/shps tip　/shps scale 1.2　/shps minimap　/shps downrank　/shps desc incl|base|auto　/shps lang en|zh|stress|auto（stress＝版面壓力測試，英文加長 35%）　/shps debug　/shps reset"])
   end

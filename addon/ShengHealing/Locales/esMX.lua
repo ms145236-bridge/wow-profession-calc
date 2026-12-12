@@ -118,6 +118,7 @@ HealHPS_Locales.esMX = {
     ["（吸收）|r"] = " (absorción)|r",
     ["這一頁沒有你學會的技能。"] = "No hay hechizos aprendidos en esta pestaña.",
     ["篩選"] = "Filtrar",
+    ["隱藏治療加成 0% 的等級"] = "Ocultar rangos con 0% de bonificación de sanación",
     ["HPS、HPM 前 3"] = "Top 3 HPS / HPM",
     ["篩選後沒有技能。"] = "No quedan hechizos tras filtrar.",
     ["|cffffd100★ HPS最高|r %s 等級%d"] = "|cffffd100* Mejor HPS|r %s rango %d", ["|cff66ff66★ HPM最高|r %s 等級%d"] = "|cff66ff66* Mejor HPM|r %s rango %d",

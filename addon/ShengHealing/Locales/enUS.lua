@@ -123,6 +123,7 @@ HealHPS_Locales.enUS = {
     ["（吸收）|r"] = " (absorb)|r",
     ["這一頁沒有你學會的技能。"] = "No learned spells on this tab.",
     ["篩選"] = "Filter",
+    ["隱藏治療加成 0% 的等級"] = "Hide ranks with 0% healing bonus",
     ["HPS、HPM 前 3"] = "Top 3 HPS / HPM",
     ["篩選後沒有技能。"] = "No spells after filtering.",
     ["|cffffd100★ HPS最高|r %s 等級%d"] = "|cffffd100* Best HPS|r %s Rank %d", ["|cff66ff66★ HPM最高|r %s 等級%d"] = "|cff66ff66* Best HPM|r %s Rank %d",
