@@ -1,9 +1,9 @@
 **專案名稱：** 阿聖練等幫手 ShengLeveling
 **授權（License）：** GPL-3.0（路線資料使用 Questie／QuestieDB 的資料，必須是 GPL-3.0）
 **系列：** 阿聖 Sheng（另有 阿聖治療幫手 ShengHealing、阿聖專業幫手 ShengProfession）
-**摘要（Summary，一行）：** WoW Forever leveling guides for Horde and Alliance, with step-by-step quests, travel tips based on your Hearthstone and flight paths, optional Onyxia attunement routes, and solo gold farming spots.
+**摘要（Summary，一行）：** WoW Forever leveling guides for Horde and Alliance, with step-by-step quests, Hearthstone and flight path tips, dungeon prerequisite labels, Onyxia attunement routes, and solo gold farming spots.
 **分類：** Quests & Leveling、Map & Minimap
-**語言：** 英文（enUS）、繁體中文（zhTW），依遊戲語言自動切換
+**語言：** 支援 10 種語系，預設跟隨遊戲語言。
 **選用相依（Optional dependency）：** Questie（地圖標點）、WaypointUI（箭頭導航）
 
 ---
@@ -33,7 +33,7 @@ Horde and Alliance 1–60 leveling route. No guide to look up, no guessing where
 
 **Map and navigation**
 - Numbered pins for the current step and the next 10 steps on the world map (adjustable) and the next few on the minimap, including quest objective areas (where to kill or loot). Shape and color show accept / do / turn in. Spread-out mobs are merged into a few groups; the arrow goes to the nearest one and the others are drawn faded.
-- In the 1.15 beta, select **Onyxia attunement** from the station list to follow your faction’s quest chain through the Drakefire Amulet. The regular leveling route stays separate.
+- Select **Onyxia attunement** at the bottom of the route list to follow your faction’s quest chain through the Drakefire Amulet. The regular leveling route stays separate.
 - Travel steps check your bind location, Hearthstone cooldown, available flight paths and current continent. Shamans can use Astral Recall when it is ready.
 - Waypoint to the current step through **WaypointUI** if installed, otherwise the game's own map pin. Click the step bar to reset it to the current step.
 
@@ -45,14 +45,14 @@ Horde and Alliance 1–60 leveling route. No guide to look up, no guessing where
 - Bag item tooltips warn when a later quest needs the item.
 
 **Dungeons**
-- Prerequisite quests for 34 dungeons, picked up along the way when you pass by, with a reminder once you are in level range.
+- Gold labels identify dungeon prerequisites as you level. Hover over a step to see the related dungeons. The guide reminds you to pick up these quests along the way.
 - Inside a dungeon, only that dungeon's quests are shown, each with a line saying where it is and how to get there; the tooltip shows the kill order.
 - Quests turned in inside the dungeon show who to hand them to; after you leave, ready dungeon turn-ins nearby are suggested as detours.
 - Dungeons with all quests turned in are marked Done.
 - Click a dungeon quest to point the arrow and the Quest Target macro at its NPC or mobs; both return to the route once you accept, finish or turn it in.
 
 **Farm tab**
-- 161 grinding spots for leveling while making gold, levels 1–60, sorted by gold and XP per hour (gold only at 60). Pick a level band and sort at the top.
+- 163 grinding spots for leveling while making gold, levels 1–60, sorted by gold and XP per hour (gold only at 60). Pick a level band and sort at the top.
 - Click a spot to point the arrow at the densest spawn and set the Quest Target macro to that mob.
 - Income counts coin, gray vendor trash, BoE greens/blues and the most valuable drops; Auctionator scans give your realm's prices.
 - Caster and ranged mobs are tagged, with abilities that make AoE pulls harder (fear, flee, call for help…).
@@ -113,7 +113,7 @@ Horde and Alliance 1–60 leveling route. No guide to look up, no guessing where
 
 **地圖與導航**
 - 世界地圖標出目前這步和後面 10 步（可在設定調整）、小地圖標出接下來幾步，包含任務目標地點（去哪裡打怪、撿東西）。形狀和顏色區分接、做、交。散開的怪點合成幾群，箭頭指向最近的一群，其他群畫成淡點。
-- 1.15 測試版可在站點清單選 **奧妮克希亞開門**，跟著自己陣營的任務一路拿到龍火護符。一般練等不會自動轉進這條路線。
+- 在「路線」清單最下方選 **奧妮克希亞開門**，跟著自己陣營的任務一路拿到龍火護符。一般練等不會自動轉進這條路線。
 - 交通步驟依綁定地點、爐石冷卻、已開飛行點和所在大陸提示走法。薩滿的星界傳送可用時也會提示。
 - 有 **WaypointUI** 就用它導航到目前步驟，沒有就用遊戲內建的地圖標記。點一下步驟列，導航重設回目前步驟。
 
@@ -125,14 +125,14 @@ Horde and Alliance 1–60 leveling route. No guide to look up, no guessing where
 - 背包物品的滑鼠提示會提醒之後的任務要用，別賣。
 
 **副本**
-- 34 個副本的前置任務，經過時順路接，等級到了會提醒。
+- 經過時會提醒你順路接副本前置。任務名稱旁的金字會標出對應副本，滑鼠移到步驟上可查看相關副本。
 - 進副本後只顯示該副本的任務，每一步寫在副本哪裡、怎麼走；滑鼠提示寫打的順序。
 - 副本內回報的任務寫交給誰；出本後附近可交的副本任務會順路提示。
 - 任務都交完的副本標示「已完成」。
 - 點一個副本任務，箭頭和「任務目標」巨集都換成那個任務的 NPC 或怪；接到、做完或交掉後回到路線。
 
 **刷怪分頁**
-- 161 個邊練等邊賺錢的打怪點，涵蓋 1–60 級，照每小時金幣和經驗排序（60 級只看金幣）；最上面可以選等級區間和排序。
+- 163 個邊練等邊賺錢的打怪點，涵蓋 1–60 級，照每小時金幣和經驗排序（60 級只看金幣）；最上面可以選等級區間和排序。
 - 點一個點，箭頭指到怪最密集的地方，「任務目標」巨集換成那種怪。
 - 收入算進掉錢、灰色雜物賣店、裝綁綠藍裝和最值錢的掉落；有 Auctionator 掃描就用你伺服器的價格。
 - 施法怪、遠程怪會標出來，並列出恐懼、逃跑、叫人等讓群拉變難的技能。
