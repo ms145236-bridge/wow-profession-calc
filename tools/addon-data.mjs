@@ -33,13 +33,14 @@ const GAME = {
   rg:    { ids: [8936],  names: ['癒合', '愈合'],         parse: 'range' },
   rgh:   { ids: [8936],  names: ['癒合', '愈合'],         parse: 'regrowth', fallback: 'rg' },
   tranq: { ids: [740],   names: ['寧靜'],                 parse: 'tick' },
-  wg:    { ids: [408120, 48438], names: ['野性痊癒', '野性成長'], parse: null },
+  wg:    { ids: [408120, 1238214, 1238215, 48438], names: ['野性痊癒', '野性成長'], parse: null },
   hw:    { ids: [331],   names: ['治療波'],               parse: 'range' },
   lhw:   { ids: [8004],  names: ['次級治療波'],           parse: 'range' },
   ch:    { ids: [1064],  names: ['治療鍊', '治療鏈'],     parse: 'range' },
   ript:  { ids: [408521, 61295], names: ['激流'],                 parse: null },
 };
 const CLASS = { paladin_holy: 'PALADIN', priest_holy: 'PRIEST', priest_disc: 'PRIEST', druid_resto: 'DRUID', shaman_resto: 'SHAMAN' };
+const GROUP_TAB = ['vigil']; // 有冷卻但列在群補頁
 const LABEL = { rg: '癒合（不含HoT）', rgh: '癒合', vigil: '聖光戒備→震擊', hn: '神聖新星（治療）', pen: '懺悟', pom: '癒合禱言', wg: '野性痊癒', ch: '治療鍊' };
 
 const fam = new Map();
@@ -56,10 +57,10 @@ for (const s of SPELLS) {
 
 const q = v => JSON.stringify(v); // JSON 字串在 Lua 5.1 也合法（只有 \" \\ 跳脫，中文原樣輸出）
 const val = v => v === undefined || v === null ? 'nil' : typeof v === 'string' ? q(v) : typeof v === 'boolean' ? String(v) : String(v);
-let out = `-- 由 tools/addon-data.mjs 從 healer-data.js 產生，請勿手改。\n-- 資料主源：ForeverChanges 1.60.1.70790（核對 2026-11-06），永恆 DB2 1.60.1.70938 全面複核 2026-11-13\nHealHPS_Data = { families = {\n`;
+let out = `-- 由 tools/addon-data.mjs 從 healer-data.js 產生，請勿手改。\n-- 資料主源：ForeverChanges 1.60.1.70790（核對 2026-11-06），永恆 DB2 1.60.1.71346 全面複核 2026-12-12（tools/check-healer-db2.mjs）\nHealHPS_Data = { families = {\n`;
 for (const f of fam.values()) {
   const g = GAME[f.key];
-  out += `  { key = ${q(f.key)}, label = ${q(f.label)}, class = ${q(f.cls)}, kind = ${q(f.kind)}, group = ${f.group}, groupModel = ${q(f.groupModel)}, maxTargets = ${f.maxTargets},\n`;
+  out += `  { key = ${q(f.key)}, label = ${q(f.label)}, class = ${q(f.cls)}, kind = ${q(f.kind)}, group = ${f.group}, ${GROUP_TAB.includes(f.key) ? 'groupTab = true, ' : ''}groupModel = ${q(f.groupModel)}, maxTargets = ${f.maxTargets},\n`;
   out += `    talent = ${f.talent}, healPct = ${f.healPct}, absorbPct = ${f.absorbPct}, gcd = ${f.gcd}, parse = ${val(g.parse)}, fallback = ${val(g.fallback)}, note = ${q(f.note)},\n`;
   out += `    ids = { ${g.ids.join(', ')} }, names = { ${g.names.map(q).join(', ')} },\n    ranks = {\n`;
   for (const [r, d] of Object.entries(f.ranks)) {

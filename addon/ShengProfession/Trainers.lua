@@ -72,7 +72,7 @@ ProfLevel_Trainers = {
         name_koKR = "하가스", place_koKR = "해바위 야영지",
         place_ptBR = "Retiro Rocha do Sol" },
     } },
-    -- 副本內，uiMapID／座標【需遊戲實測】，所以沒有航點
+    -- 她在副本內，副本沒有可用的 uiMapID：航點設在荒蕪之地的奧達曼後門（QuestieDB 永恆版入口座標），進門後看 note
     master = { level = 35, skill = 200, cost = 50000, note = "地圖室與神殿大廳之間的洞穴，清掉周圍蠍群才現身", note_enUS = "In the cave between the Map Chamber and the Temple Hall; appears after the scorpids there are cleared",
       note_zhCN = "地图室与神殿大厅之间的洞穴，清掉周围的蝎子后才会出现",
       note_deDE = "In der Höhle zwischen Kartenkammer und Tempelhalle; erscheint, wenn die Skorpide dort besiegt sind",
@@ -82,15 +82,15 @@ ProfLevel_Trainers = {
       note_ruRU = "В пещере между Залом карт и Залом храма; появляется после уничтожения скорпидов вокруг",
       note_koKR = "지도실과 신전 홀 사이의 동굴. 주변 전갈을 처치하면 나타납니다.",
       note_ptBR = "Na caverna entre a Câmara do Mapa e o Salão do Templo; aparece depois que os escorpídeos ao redor são eliminados", at = {
-      { name = "安諾拉", place = "奧達曼副本", name_enUS = "Annora", place_enUS = "Uldaman (dungeon)",
-        name_zhCN = "安诺拉", place_zhCN = "奥达曼副本",
-        place_deDE = "Uldaman (Dungeon)",
-        place_frFR = "Uldaman (donjon)",
-        place_esES = "Uldaman (mazmorra)",
-        place_esMX = "Uldaman (mazmorra)",
-        name_ruRU = "Аннора", place_ruRU = "Ульдаман (подземелье)",
-        name_koKR = "안노라", place_koKR = "울다만 (던전)",
-        place_ptBR = "Uldaman (masmorra)" },
+      { name = "安諾拉", map = 1418, x = 65.2, y = 43.5, place = "奧達曼後門", name_enUS = "Annora", place_enUS = "Uldaman (back entrance)",
+        name_zhCN = "安诺拉", place_zhCN = "奥达曼后门",
+        place_deDE = "Uldaman (Hintereingang)",
+        place_frFR = "Uldaman (entrée arrière)",
+        place_esES = "Uldaman (entrada trasera)",
+        place_esMX = "Uldaman (entrada trasera)",
+        name_ruRU = "Аннора", place_ruRU = "Ульдаман (задний вход)",
+        name_koKR = "안노라", place_koKR = "울다만 (뒷문)",
+        place_ptBR = "Uldaman (entrada dos fundos)" },
     } },
   },
   engineering = {

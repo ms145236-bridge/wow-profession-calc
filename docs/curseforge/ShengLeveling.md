@@ -1,7 +1,7 @@
 **專案名稱：** 阿聖練等幫手 ShengLeveling
 **授權（License）：** GPL-3.0（路線資料使用 Questie／QuestieDB 的資料，必須是 GPL-3.0）
 **系列：** 阿聖 Sheng（另有 阿聖治療幫手 ShengHealing、阿聖專業幫手 ShengProfession）
-**摘要（Summary，一行）：** 魔獸世界：永恆部落與聯盟 1–60 練等路線：一次只顯示一步，任務一變就自動對齊，自動接交、選怪巨集、地圖標點與導航，另有刷怪賺錢分頁。
+**摘要（Summary，一行）：** WoW Forever leveling guides for Horde and Alliance, with step-by-step quests, travel tips based on your Hearthstone and flight paths, optional Onyxia attunement routes, and solo gold farming spots.
 **分類：** Quests & Leveling、Map & Minimap
 **語言：** 英文（enUS）、繁體中文（zhTW），依遊戲語言自動切換
 **選用相依（Optional dependency）：** Questie（地圖標點）、WaypointUI（箭頭導航）
@@ -33,7 +33,8 @@ Horde and Alliance 1–60 leveling route. No guide to look up, no guessing where
 
 **Map and navigation**
 - Numbered pins for the current step and the next 10 steps on the world map (adjustable) and the next few on the minimap, including quest objective areas (where to kill or loot). Shape and color show accept / do / turn in. Spread-out mobs are merged into a few groups; the arrow goes to the nearest one and the others are drawn faded.
-- Travel steps are checked against the game’s flight network: a flight is only suggested through flight points you have reached, and anywhere you may not have been yet, the step says how to get there on foot, by boat or by zeppelin.
+- In the 1.15 beta, select **Onyxia attunement** from the station list to follow your faction’s quest chain through the Drakefire Amulet. The regular leveling route stays separate.
+- Travel steps check your bind location, Hearthstone cooldown, available flight paths and current continent. Shamans can use Astral Recall when it is ready.
 - Waypoint to the current step through **WaypointUI** if installed, otherwise the game's own map pin. Click the step bar to reset it to the current step.
 
 **Hints**
@@ -112,7 +113,8 @@ Horde and Alliance 1–60 leveling route. No guide to look up, no guessing where
 
 **地圖與導航**
 - 世界地圖標出目前這步和後面 10 步（可在設定調整）、小地圖標出接下來幾步，包含任務目標地點（去哪裡打怪、撿東西）。形狀和顏色區分接、做、交。散開的怪點合成幾群，箭頭指向最近的一群，其他群畫成淡點。
-- 交通步驟照遊戲實際航線核對：只走你開過的鳥點，可能還沒去過的地方，那一步會寫怎麼跑、搭船或搭飛艇過去。
+- 1.15 測試版可在站點清單選 **奧妮克希亞開門**，跟著自己陣營的任務一路拿到龍火護符。一般練等不會自動轉進這條路線。
+- 交通步驟依綁定地點、爐石冷卻、已開飛行點和所在大陸提示走法。薩滿的星界傳送可用時也會提示。
 - 有 **WaypointUI** 就用它導航到目前步驟，沒有就用遊戲內建的地圖標記。點一下步驟列，導航重設回目前步驟。
 
 **提示**

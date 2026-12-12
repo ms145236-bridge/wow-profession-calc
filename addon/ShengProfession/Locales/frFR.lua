@@ -114,6 +114,7 @@ NS.locales.frFR = {
   ["訓練師"] = "Maître",
   ["商人"] = "Marchand",
   ["拍賣行"] = "Hôtel des ventes",
+  ["新年慶典任務"] = "Quête (Fête lunaire)",
   ["%s（商人）"] = "%s (marchand)",
 
   -- 狀態列、總計

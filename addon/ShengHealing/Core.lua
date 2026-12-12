@@ -958,8 +958,8 @@ end
 -- 成員 1＝坦克、2＝自己（補師，也會挨範圍傷害），每 5 人一個小隊，坦克和自己在第 1 隊。坦克或自己倒下就算滅團、提前結束。
 -- 遊戲還沒實測的假設集中在這裡，實測後改這裡：
 local GA = {
-  -- 野性痊癒每秒一跳共 7 跳的權重（總和 1）。暴雪只確認逐跳遞減，序列未公布：
-  -- 先借用 3.3.5 的線性遞減（第 1 跳 +42%、每跳少 14%，平均不變），遊戲內實測後再換
+  -- 野性痊癒低階尚無逐跳實測，保留原本的估算。
+  -- 三階使用下方 EV-0274 的模型，治療加成平均分到七跳。
   WG_W = { 1.42 / 7, 1.28 / 7, 1.14 / 7, 1 / 7, 0.86 / 7, 0.72 / 7, 0.58 / 7 },
   WG_EVERY = 10,         -- 野性痊癒每 1 秒一跳（步數）
   WG_MIN = 3,            -- 野性痊癒：同一小隊至少 3 人缺到整段的量才放
@@ -974,6 +974,16 @@ local GA = {
   SINGLE_CAP = 0.5,      -- 單補門檻（缺血 ≥ 爆擊量）最多到該成員最大生命的 50%，不然血少的人永遠等不到門檻、只能靠救命
   SEED = 12345.0,        -- 隨機點名用固定種子，每種補法挨的打完全一樣（寫成小數：整數運算的 Lua 會溢位）
 }
+
+-- WoWSims Forever EV-0274, rank 3. Only the base amount decays.
+function GA.wildGrowthWeights(rank, total, bonus)
+  if rank ~= 3 or total <= 0 then return GA.WG_W end
+  local base = math.max(0, total - bonus) / total
+  local weights = {}
+  for k = 1, 7 do weights[k] = (1 + (4 - k) * base / 7) / 7 end
+  return weights
+end
+
 
 local function analyzeGroup()
   local env, err = anaEnv()
@@ -1030,7 +1040,10 @@ local function analyzeGroup()
       local d = math.max(1, st(r.dur or 0))
       sp.n, sp.every = math.max(1, math.floor(d / TICK)), math.min(TICK, d)
       sp.full, sp.win = sp.H * critMul, cast + d
-    elseif kind == "wg" then sp.win = cast + #GA.WG_W * GA.WG_EVERY end
+    elseif kind == "wg" then
+      sp.weights = GA.wildGrowthWeights(r.rank, sp.H, r.bonusPart or 0)
+      sp.win = cast + #sp.weights * GA.WG_EVERY
+    end
     return sp
   end
   -- 單補：主力＝HPM 最高、救命＝HPS 最高（直接治療，不含 HoT、群補、冷卻、吸收盾）
@@ -1071,6 +1084,7 @@ local function analyzeGroup()
   local function run(rot)
     local M = rot.main or M -- 只單補的對照組可以換填充招
     local G, HT, PM, WG, TQ = rot.group, rot.hot, rot.pom, rot.wg, rot.tranq
+    local wgWeights = WG and WG.weights or GA.WG_W
     local hp, alive, hN, hNext, hPer, wK, wNext, wTot, wShare, dang = {}, {}, {}, {}, {}, {}, {}, {}, {}, {}
     for i = 1, N do
       hp[i], alive[i], hN[i], hNext[i], hPer[i] = maxHp[i], true, 0, 0, 0
@@ -1095,7 +1109,7 @@ local function analyzeGroup()
       local sum = 0
       if hN[i] > 0 and e >= hNext[i] then sum = sum + hPer[i] * math.min(hN[i], math.floor((e - hNext[i]) / HT.every) + 1) end
       if wK[i] > 0 and e >= wNext[i] then
-        for k = wK[i], math.min(#GA.WG_W, wK[i] + math.floor((e - wNext[i]) / GA.WG_EVERY)) do sum = sum + wTot[i] * GA.WG_W[k] end
+        for k = wK[i], math.min(#wgWeights, wK[i] + math.floor((e - wNext[i]) / GA.WG_EVERY)) do sum = sum + wTot[i] * wgWeights[k] end
       end
       return sum
     end
@@ -1340,9 +1354,9 @@ local function analyzeGroup()
       for i = 1, N do
         if hN[i] > 0 and s >= hNext[i] then heal(i, hPer[i]); hN[i], hNext[i] = hN[i] - 1, hNext[i] + HT.every end
         if wK[i] > 0 and s >= wNext[i] then
-          heal(i, wTot[i] * GA.WG_W[wK[i]])
+          heal(i, wTot[i] * wgWeights[wK[i]])
           wK[i] = wK[i] + 1
-          if wK[i] > #GA.WG_W then wK[i] = 0 else wNext[i] = wNext[i] + GA.WG_EVERY end
+          if wK[i] > #wgWeights then wK[i] = 0 else wNext[i] = wNext[i] + GA.WG_EVERY end
         end
       end
       if tqLeft > 0 and s >= tqNext then
@@ -1358,7 +1372,7 @@ local function analyzeGroup()
       for i = 1, N do
         if alive[i] then
           if hN[i] > 0 then refund = refund + HT.mana * hN[i] / HT.n end
-          if wK[i] > 0 then for k = wK[i], #GA.WG_W do refund = refund + wShare[i] * GA.WG_W[k] end end
+          if wK[i] > 0 then for k = wK[i], #wgWeights do refund = refund + wShare[i] * wgWeights[k] end end
           dang[i] = maxHp[i] - hp[i]
         else dang[i] = 0 end
       end

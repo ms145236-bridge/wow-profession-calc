@@ -114,6 +114,7 @@ NS.locales.enUS = {
   ["訓練師"] = "Trainer",
   ["商人"] = "Vendor",
   ["拍賣行"] = "Auction house",
+  ["新年慶典任務"] = "Lunar Festival quest",
   ["%s（商人）"] = "%s (vendor)",
 
   -- 狀態列、總計

@@ -26,7 +26,7 @@ PROF_BY_NAME["製皮匠"] = PROF_BY_KEY.leatherworking
 -- 採礦沒有衝級路線，只用來判斷能不能自己冶煉金屬錠
 local MINING = { key = "mining", name = "採礦", line = 186 }
 PROF_BY_LINE[186] = MINING; PROF_BY_NAME["採礦"] = MINING
-local SRC = { ["训练师"] = "訓練師", ["商人"] = "商人", ["拍卖行"] = "拍賣行" }
+local SRC = { ["训练师"] = "訓練師", ["商人"] = "商人", ["拍卖行"] = "拍賣行", ["春节任务"] = "新年慶典任務" }
 local QUALITY = { poor = { .62, .62, .62 }, common = { 1, 1, 1 }, uncommon = { .12, 1, 0 }, rare = { 0, .44, .87 }, epic = { .64, .21, .93 } }
 local DEFAULTS = { prof = nil, from = {}, to = {}, tab = "profit", minimapAngle = 225, minimapHide = false, scale = 1.25, decompose = true, useBag = true, useBank = true, useMail = true, mail = {}, recipes = {}, queue = {}, psort = "profit", pdesc = true, dock = false }
 local db
@@ -224,7 +224,8 @@ local function vendorsOf(id)
     for _, r in ipairs(raw) do
       if r[1]:find(side) then
         local mi = C_Map.GetMapInfo(r[4])
-        local v = { name = r[2], name_enUS = r[3], map = r[4], x = r[5], y = r[6], place = mi and mi.name or "" }
+        local dungeon = r[7] and C_Map.GetAreaInfo(r[7]) -- 商人在副本裡：座標是副本入口，地名寫副本
+        local v = { name = r[2], name_enUS = r[3], map = r[4], x = r[5], y = r[6], place = dungeon or mi and mi.name or "" }
         v.cont, v.wx, v.wy = worldPos(r[4], r[5] / 100, r[6] / 100)
         table.insert(VENDORS[id], v)
       end
@@ -458,30 +459,31 @@ local function calcRoute(route, S, T)
     if order[a.kind] ~= order[b.kind] then return order[a.kind] < order[b.kind] end
     return (a.unit or 0) * a.buy > (b.unit or 0) * b.buy
   end)
-  return { list = list, total = total, missing = missing, stepCrafts = stepCrafts, extraCrafts = extraCrafts }
+  return { list = list, total = total, missing = missing, stepCrafts = stepCrafts, extraCrafts = extraCrafts, bought = buyInter }
 end
 
 -- 從候選路線挑最省的（沒價格的項目越少越優先）
--- 衝級做出來的成品賣掉能回收多少：產量扣掉後面步驟當材料用掉的，乘拍賣價（扣 5% 手續費）
+-- 衝級做出來的成品賣掉能回收多少：產量（有浮動的用平均）扣掉後面步驟當材料用掉的，乘拍賣價（扣 5% 手續費）
 local function payback(route, r)
   local made, used = {}, {}
+  local function yieldOf(id) return (route.avg and route.avg[id]) or route.yields[id] or 1 end
   for i, s in ipairs(route.steps) do
     local n = r.stepCrafts[i] + r.extraCrafts[i]
     if n > 0 then
-      if s.k == "i" then made[s.id] = (made[s.id] or 0) + n * (route.yields[s.id] or 1) end
+      if s.k == "i" then made[s.id] = (made[s.id] or 0) + n * yieldOf(s.id) end
       for _, m in ipairs(s.m) do used[m[1]] = (used[m[1]] or 0) + n * m[2] / s.c end
     end
   end
   local value, total = {}, 0
   for id, q in pairs(made) do
-    local sellQty = math.max(0, q - (used[id] or 0))
+    local sellQty = math.min(q, math.max(0, q + (r.bought[id] or 0) - (used[id] or 0))) -- 還沒學會前先買來用的，不佔自己做的
     local pr = (not D.vendor[id]) and price(id)
     if pr and sellQty > 0 then value[id] = pr * sellQty * 0.95; total = total + value[id] end
   end
   local stepVal = {}
   for i, s in ipairs(route.steps) do
     local n = r.stepCrafts[i] + r.extraCrafts[i]
-    if n > 0 and s.k == "i" and value[s.id] then stepVal[i] = value[s.id] * n * (route.yields[s.id] or 1) / made[s.id] end
+    if n > 0 and s.k == "i" and value[s.id] then stepVal[i] = value[s.id] * n * yieldOf(s.id) / made[s.id] end
   end
   return total, stepVal
 end
@@ -512,14 +514,14 @@ local SMELT = { -- { 產物, 一次做幾個, 最低點數, { 材料, 數量 }..
   { 11371, 1, 230, { 11370, 8 } },           -- 黑鐵錠 ← 黑鐵礦石 ×8
   { 12359, 1, 250, { 10620, 1 } },           -- 瑟銀錠 ← 瑟銀礦石
 }
-local RECIPES -- [產物] = { prof, minSkill, yield, mats = { {id, 每次數量} } }
+local RECIPES -- [產物] = { prof, minSkill, yield（保守）, avg（平均，算成本用）, mats = { {id, 每次數量} } }
 local function recipes()
   if RECIPES then return RECIPES end
   RECIPES = {}
   for _, r in ipairs(SMELT) do
     local mats = {}
     for i = 4, #r do table.insert(mats, { r[i][1], r[i][2] }) end
-    RECIPES[r[1]] = { prof = "mining", minSkill = r[3], yield = r[2], mats = mats }
+    RECIPES[r[1]] = { prof = "mining", minSkill = r[3], yield = r[2], avg = r[2], mats = mats }
   end
   for prof, vs in pairs(D.variants) do
     for _, v in ipairs(vs) do
@@ -529,7 +531,8 @@ local function recipes()
           if not cur then
             local mats = {}
             for _, m in ipairs(st.m) do table.insert(mats, { m[1], m[2] / st.c }) end
-            RECIPES[st.id] = { prof = prof, minSkill = st.f, yield = v.yields[st.id] or 1, mats = mats }
+            local y = v.yields[st.id] or 1
+            RECIPES[st.id] = { prof = prof, minSkill = st.f, yield = y, avg = v.avg and v.avg[st.id] or y, mats = mats }
           elseif cur.prof == prof and st.f < cur.minSkill then
             cur.minSkill = st.f
           end
@@ -562,7 +565,7 @@ local function bestCost(id, learned, depth, memo)
       if not c then sum = nil; break end
       sum = sum + c * m[2]
     end
-    if sum then craft = sum / rec.yield end
+    if sum then craft = sum / rec.avg end
   end
   local useCraft = craft ~= nil and (buy == nil or craft < buy)
   local v = useCraft and craft or buy
@@ -626,7 +629,7 @@ local function decompose(r, learned)
   local saved = 0
   for _, c in ipairs(crafts) do saved = saved + (c.saved or 0) end
   return { list = out, total = total, missing = missing, stepCrafts = r.stepCrafts, extraCrafts = r.extraCrafts,
-    crafts = crafts, saved = saved, totalBefore = r.total }
+    crafts = crafts, saved = saved, totalBefore = r.total, bought = r.bought }
 end
 
 local current -- 最近一次計算的結果
@@ -818,7 +821,8 @@ local function queueRec(q)
   if f and f[1] == q.prof then
     local mats = {}
     for i = 4, #f, 2 do table.insert(mats, { f[i], f[i + 1] }) end
-    return { out = f[2] > 0 and f[2] or nil, mats = mats, qmin = f[3], qmax = f[3] }
+    local range = (ShengProfession_RecipesRange or {})[id] or { f[3], f[3] }
+    return { out = f[2] > 0 and f[2] or nil, mats = mats, qmin = range[1], qmax = range[2] }
   end
 end
 -- 佇列一列的「材料」欄：製作只能用背包裡的，背包不夠時分三種：真的缺、在銀行／信箱、等佇列裡別的項目做出來
@@ -841,7 +845,7 @@ function NS.queueMatText(rec, count)
   if wait > 0 then return "|cffffd100" .. L["等前面做"] .. "|r" end
   return "|cff9fd18b" .. L["齊了"] .. "|r"
 end
--- 佇列要用的材料（扣掉佇列裡自己會做出來的中間材料）
+-- 佇列要用的材料（扣掉佇列裡自己會做出來的中間材料，產量有浮動的算最少）
 local function queueNeeds(learned)
   local need, made, order, unknown = {}, {}, {}, 0
   for _, q in ipairs(db.queue) do
@@ -851,7 +855,7 @@ local function queueNeeds(learned)
         if not need[m[1]] then need[m[1]] = 0; table.insert(order, m[1]) end
         need[m[1]] = need[m[1]] + m[2] * q.count
       end
-      if rec.out then made[rec.out] = (made[rec.out] or 0) + q.count * (rec.qmin + rec.qmax) / 2 end
+      if rec.out then made[rec.out] = (made[rec.out] or 0) + q.count * rec.qmin end
     else
       unknown = unknown + 1
     end
