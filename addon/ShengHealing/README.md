@@ -20,6 +20,7 @@
   - 點「有效量」「HPS」「HPM」欄名依該欄排序（欄名左邊有 ▼ 的是目前的排序）。
   - 技能名稱後面的橘色 % 是降級：治療效果只算這麼多。
   - 「篩選」預設開啟「隱藏治療加成 0% 的等級」。只隱藏降級後完全吃不到治療加成的技能等級。取消即可看回全部等級，設定依角色保存，不影響戰鬥模擬。
+  - 牧師學會神聖束縛後，群補頁會列「快速治療＋神聖束縛」。假設對他人施放且兩人都缺血，以目標治療量加上 50% 自療計算 HPS 和 HPM，耗魔與時間只算一次。標準和完整提示會分列兩人的治療量。群補可獨立篩選，設定中的神聖束縛開關只影響單補。
   - 上方切換單補／群補／冷卻；「設定」裡可以選群補人數、技能提示顯示多少（完整／標準／精簡／關），聖騎還可以選是否計入聖光誓約。HPS＝治療量÷施法時間（瞬發算 1.5 秒）。有冷卻的技能另列在「冷卻」頁，照施放時的 HPS 算（不除冷卻時間）。
   - 滑鼠移到「等級 · 治療效果」那行看天賦加成；移到任一列看學習等級、降級、冷卻。
 - 「分析」頁（戰鬥外使用）：模擬一場戰鬥，看哪種補法讓坦克活著又最省藍。見下方「分析」。
@@ -75,7 +76,7 @@
 - 落地：每人分開算補到和溢補；HoT 跳在滿血的人身上算溢補；倒下的人不再受治療。坦克或自己倒下算滅團，提前結束。
 - 顯示：和單坦相同的欄位；倒下欄顯示「倒 N 人 X 秒」（第一個人倒下的時間）或「滅團 X 秒」，最低血量是全隊任何人的最低百分比。結論列「最省藍」（沒人倒下、剩藍最多）和「最穩定」（沒人倒下、最低血量最高，再比低於 30% 的人秒）各前 2 名；都有人倒下就列「撐最久」（倒得少、滅團算全倒，再比第一個人倒得晚）。「詳細」看全部排名。滑鼠移上去看溢補、各類施法次數、單補與救命用哪招、倒下人數、低於 30% 的人秒。
 - 剩藍：沒跳完的 HoT 按比例退藍，再虛擬補滿所有人：≥3 人各缺 ≥ 群補量時算一發群補的藍，其餘缺血照主力單補的藍／補量算。可連打 N 波的算法和單坦相同。
-- 尚未遊戲實測的假設（都集中在 `Core.lua` 的 `GA` 表）：野性痊癒 7 跳先當作平均分配（實際逐跳遞減）；癒合禱言 5 次治療，持有者挨打或受直接治療時觸發，跳給缺血最多的其他人（不考慮距離與 30 秒期限，持有者倒下就消失）；治療鍊跳給缺血最多的人、不跳滿血、可跨小隊；激流 +25% 只加治療鍊第一跳、不消耗激流；寧靜 10 秒引導每 2 秒一跳；聖光戒備的被標記者同時收到震擊和群補。聖光誓約、綻放、聖光束縛等情境加成在團刷不計。神聖新星不列入。
+- 尚未遊戲實測的假設（都集中在 `Core.lua` 的 `GA` 表）：野性痊癒 7 跳先當作平均分配（實際逐跳遞減）；癒合禱言 5 次治療，持有者挨打或受直接治療時觸發，跳給缺血最多的其他人（不考慮距離與 30 秒期限，持有者倒下就消失）；治療鍊跳給缺血最多的人、不跳滿血、可跨小隊；激流 +25% 只加治療鍊第一跳、不消耗激流；寧靜 10 秒引導每 2 秒一跳；聖光戒備的被標記者同時收到震擊和群補。聖光誓約、綻放、神聖束縛等情境加成在團刷不計。神聖新星不列入。
 
 ## 從遊戲讀什麼、用資料表補什麼
 
@@ -110,6 +111,7 @@ Sheng Healing compares HPS (healing per second) and HPM (healing per mana) for e
 
 - Spell tooltips get an HPS / HPM line; the best HPS and best HPM rank in the same category are starred.
 - `/shps` opens the comparison table (Single, Group, Cooldown and Analysis tabs). Click Heal, HPS or HPM to sort. An orange % after a spell name is the downrank penalty.
+- Priests with Holy Binding see Flash Heal plus its 50% self-heal on Group. The two heals share one cast and mana cost. The Holy Binding toggle applies to Single.
 - Analysis tab (out of combat): simulates a fight with your real mana, mana regen (5-second rule) and crit chance. Tank mode compares single heals, efficient + emergency combos and HoT rotations; Group mode compares each class's group-healing rotations.
 - Healing amounts are read from the spell descriptions (English and Chinese wording); spell coefficients come from `Data.lua`.
 - Commands: `/shps` toggle the window, `/shps tip` tooltips, `/shps targets 2-10` group size, `/shps pct <n>|auto` healing bonus, `/shps minimap` minimap button, `/shps downrank` downrank penalty, `/shps desc incl|base|auto` description values, `/shps lang en|zh|auto` interface language (after `/reload`), `/shps debug` show what the addon read, `/shps reset` reset settings.

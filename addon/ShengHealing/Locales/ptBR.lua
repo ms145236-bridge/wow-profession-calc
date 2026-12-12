@@ -65,9 +65,10 @@ HealHPS_Locales.ptBR = {
     ["聖光誓約"] = "Juramento de Luz", ["誓約目標"] = "Alvo do juramento",
     ["對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。"] =
       "Bônus fixo de Luz Sagrada, Clarão de Luz e Choque Sagrado no alvo do juramento. Se ativo, o comparativo usa esses valores.",
-    ["聖光束縛"] = "Vínculo Sagrado", ["對他人施放（含自療）"] = "Em outros (com autocura)",
-    ["快速治療施放在別人身上時，自己也回復同等治療量的 50%。計入：比較表把自療算進快速治療。"] =
-      "Cura Célere em outra pessoa também cura você em 50% do valor. Se ativo, o comparativo soma a autocura.",
+    ["神聖束縛"] = "Vínculo Sagrado", ["對他人施放（含自療）"] = "Em outros (com autocura)",
+    ["目標 %s ＋ 自療 %s"] = "Alvo %s + você %s",
+    ["對他人施放快速治療時，自己也回復治療量的 50%。群補固定顯示兩人合計，勾選後單補也計入自療。"] =
+      "Ao lançar Cura Célere em outra pessoa, você também recebe 50% da cura. A aba de grupo sempre soma as duas curas. Marque para incluir a autocura também na aba individual.",
     ["激流加成"] = "Bônus de Contracorrente", ["目標有激流"] = "Alvo com Contracorrente",
     ["目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。"] =
       "Cura Encadeada em um alvo com sua Contracorrente cura 25% a mais no primeiro salto. Se ativo, o comparativo usa esse valor.",

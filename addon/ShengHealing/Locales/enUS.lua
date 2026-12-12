@@ -70,9 +70,10 @@ HealHPS_Locales.enUS = {
     ["聖光誓約"] = "Oath of Light", ["誓約目標"] = "Oath target",
     ["對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。"] =
       "Flat bonus to Holy Light, Flash of Light and Holy Shock on your Oath target. Included: the table uses Oath target values.",
-    ["聖光束縛"] = "Holy Binding", ["對他人施放（含自療）"] = "On others (with self-heal)",
-    ["快速治療施放在別人身上時，自己也回復同等治療量的 50%。計入：比較表把自療算進快速治療。"] =
-      "Flash Heal on someone else also heals you for 50% of the amount. Included: the table adds the self-heal to Flash Heal.",
+    ["神聖束縛"] = "Holy Binding", ["對他人施放（含自療）"] = "On others (with self-heal)",
+    ["目標 %s ＋ 自療 %s"] = "Target %s + self %s",
+    ["對他人施放快速治療時，自己也回復治療量的 50%。群補固定顯示兩人合計，勾選後單補也計入自療。"] =
+      "Flash Heal on another target also heals you for 50%. Group always shows both heals together. Check to include self-healing on Single as well.",
     ["激流加成"] = "Riptide bonus", ["目標有激流"] = "Target has Riptide",
     ["目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。"] =
       "Chain Heal cast on a target with your Riptide heals 25% more (first jump only). Included: the table uses this value.",

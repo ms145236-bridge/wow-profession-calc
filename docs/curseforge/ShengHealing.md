@@ -1,7 +1,7 @@
 **專案名稱：** 阿聖治療幫手 ShengHealing
 **授權（License）：** GPL-3.0
 **系列：** 阿聖 Sheng（另有 阿聖練等幫手 ShengLeveling、阿聖專業幫手 ShengProfession）
-**摘要（Summary，英文）：** Compare healing ranks by HPS and HPM in WoW Forever. Filter out ranks that get no healing bonus and simulate fights to find a mana-efficient way to keep your tank alive.
+**摘要（Summary，英文）：** Compare healing ranks by HPS and HPM in WoW Forever. Simulate fights to plan mana use. The 1.7 beta hides zero-bonus ranks by default and shows Flash Heal with Holy Binding on the Group tab.
 **語言：** 支援 10 種語系，預設跟隨遊戲語言。
 
 ---
@@ -25,7 +25,8 @@ Compares **HPS** (healing per second) and **HPM** (healing per mana) for every h
 - In the 1.7 beta, **Filter** hides ranks that retain 0% of your healing bonus after downranking by default. Turn it off to see those ranks again. Each character remembers this setting. Fight simulations still consider all ranks.
 - Pick specific spells or show the top three ranks by HPS or HPM. On the Single tab, Regrowth is listed both with and without its HoT.
 - **Single**, **Group** and **Cooldown** tabs. Group size 2–10; HoTs count how many targets you can keep them rolling on.
-- Class bonuses the tooltip does not show can be counted: **Oath of Light** (Paladin), Holy Binding (Priest), Riptide bonus (Shaman), Bloom (Druid).
+- In **1.7 beta 2**, priests with Holy Binding see **Flash Heal + Holy Binding** on Group. It adds the 50% self-heal to the heal on an ally for one cast. Hover for the breakdown. The Holy Binding option controls whether Single includes the self-heal.
+- Other optional bonuses include **Oath of Light** (Paladin), the Riptide bonus (Shaman) and Bloom (Druid).
 
 **Analysis tab**
 - Simulates a whole fight second by second with your real mana, Spirit regen and the five-second rule.
@@ -85,7 +86,8 @@ Minimap button (left click: open/close, right click: settings), a settings gear 
 - 1.7 測試版的「篩選」預設開啟「隱藏治療加成 0% 的等級」。取消即可看回這些低階技能。每個角色各自記住選擇，戰鬥模擬仍會考慮所有階級。
 - 可指定要看的技能，也能只看 HPS 或 HPM 前三名。
 - 分**單補**、**群補**、**冷卻**三頁。群補人數 2–10；持續治療會算能輪流鋪給幾個人。
-- 技能說明沒寫的職業加成可以選擇計入：**聖光誓約**（聖騎）、聖光束縛（牧師）、激流加成（薩滿）、綻放（德魯伊）。
+- **1.7 測試版第 2 版**起，學會神聖束縛的牧師可在群補頁查看**快速治療＋神聖束縛**。對他人施放時，目標治療量加上 50% 自療，耗魔和時間只算一次。滑鼠移到該列可看兩人各補多少。設定中的神聖束縛開關只影響單補。
+- 其他可選擇計入的職業加成包括**聖光誓約**（聖騎）、激流加成（薩滿）和綻放（德魯伊）。
 
 **分析分頁**
 - 用你實際的法力、精神回藍和五秒規則，逐秒模擬整場戰鬥。

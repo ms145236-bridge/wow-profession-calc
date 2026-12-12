@@ -65,9 +65,10 @@ HealHPS_Locales.deDE = {
     ["聖光誓約"] = "Eid des Lichts", ["誓約目標"] = "Eidziel",
     ["對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。"] =
       "Fester Bonus auf Heiliges Licht, Lichtblitz und Heiliger Schock beim Eidziel. Bei aktivem Bonus nutzt die Tabelle diese Werte.",
-    ["聖光束縛"] = "Heilige Bindung", ["對他人施放（含自療）"] = "Auf andere (mit Selbstheilung)",
-    ["快速治療施放在別人身上時，自己也回復同等治療量的 50%。計入：比較表把自療算進快速治療。"] =
-      "Blitzheilung auf andere heilt dich zusätzlich um 50 % des Betrags. Bei aktivem Bonus zählt die Selbstheilung mit.",
+    ["神聖束縛"] = "Heilige Bindung", ["對他人施放（含自療）"] = "Auf andere (mit Selbstheilung)",
+    ["目標 %s ＋ 自療 %s"] = "Ziel %s + Selbstheilung %s",
+    ["對他人施放快速治療時，自己也回復治療量的 50%。群補固定顯示兩人合計，勾選後單補也計入自療。"] =
+      "Blitzheilung auf andere heilt Euch um 50 % mit. Die Gruppenansicht zeigt immer die Summe. Aktivieren, um die Selbstheilung auch bei Einzelheilung mitzuzählen.",
     ["激流加成"] = "Bonus von Springflut", ["目標有激流"] = "Ziel mit Springflut",
     ["目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。"] =
       "Kettenheilung auf ein Ziel mit deiner Springflut heilt beim ersten Sprung 25 % mehr. Bei aktivem Bonus nutzt die Tabelle diesen Wert.",

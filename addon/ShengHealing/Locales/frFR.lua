@@ -65,9 +65,10 @@ HealHPS_Locales.frFR = {
     ["聖光誓約"] = "Serment de lumière", ["誓約目標"] = "Cible du serment",
     ["對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。"] =
       "Bonus fixe à Lumière sacrée, Eclair lumineux et Horion sacré sur la cible du serment. Si activé, le tableau utilise ces valeurs.",
-    ["聖光束縛"] = "Lien sacré", ["對他人施放（含自療）"] = "Sur autrui (avec soin personnel)",
-    ["快速治療施放在別人身上時，自己也回復同等治療量的 50%。計入：比較表把自療算進快速治療。"] =
-      "Soins rapides sur autrui vous rend aussi 50 % du soin. Si activé, le tableau inclut ce soin personnel.",
+    ["神聖束縛"] = "Lien sacré", ["對他人施放（含自療）"] = "Sur autrui (avec soin personnel)",
+    ["目標 %s ＋ 自療 %s"] = "Cible %s + vous %s",
+    ["對他人施放快速治療時，自己也回復治療量的 50%。群補固定顯示兩人合計，勾選後單補也計入自療。"] =
+      "Soins rapides sur un allié vous soigne aussi à hauteur de 50 %. Le total des deux soins apparaît en groupe. Cochez pour inclure aussi vos soins personnels en monocible.",
     ["激流加成"] = "Bonus de Remous", ["目標有激流"] = "Cible sous Remous",
     ["目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。"] =
       "Salve de guérison soigne 25 % de plus au premier rebond si votre Remous est sur la cible. Si activé, le tableau utilise cette valeur.",

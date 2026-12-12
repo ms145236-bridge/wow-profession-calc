@@ -65,9 +65,10 @@ HealHPS_Locales.esES = {
     ["聖光誓約"] = "Juramento de luz", ["誓約目標"] = "Objetivo del juramento",
     ["對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。"] =
       "Bonificación fija a Luz Sagrada, Destello de Luz y Choque Sagrado sobre el objetivo del juramento. Si se incluye, la tabla usa esos valores.",
-    ["聖光束縛"] = "Vinculación sagrada", ["對他人施放（含自療）"] = "Sobre otros (con autosanación)",
-    ["快速治療施放在別人身上時，自己也回復同等治療量的 50%。計入：比較表把自療算進快速治療。"] =
-      "Destello curativo sobre otro objetivo también te sana un 50 % de esa cantidad. Si se incluye, la tabla suma la autosanación.",
+    ["神聖束縛"] = "Vinculación sagrada", ["對他人施放（含自療）"] = "Sobre otros (con autosanación)",
+    ["目標 %s ＋ 自療 %s"] = "Objetivo %s + tú %s",
+    ["對他人施放快速治療時，自己也回復治療量的 50%。群補固定顯示兩人合計，勾選後單補也計入自療。"] =
+      "Al lanzar Sanación relámpago sobre otra persona, también te sanas un 50 %. Grupo siempre suma ambas sanaciones. Activa esta opción para incluir la autosanación en la vista individual.",
     ["激流加成"] = "Bonificación de Mareas vivas", ["目標有激流"] = "Objetivo con Mareas vivas",
     ["目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。"] =
       "Curación en cadena sobre un objetivo con tu Mareas vivas sana un 25 % más en el primer salto. Si se incluye, la tabla usa ese valor.",

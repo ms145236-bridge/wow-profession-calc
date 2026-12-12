@@ -256,8 +256,8 @@ end
 local SIT = {
   PALADIN = { label = "聖光誓約", tip = "誓約目標",
     help = "對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。" },
-  PRIEST = { label = "聖光束縛", tip = "對他人施放（含自療）", ids = { 1328569 }, names = { "聖光束縛", "神聖束縛" },
-    help = "快速治療施放在別人身上時，自己也回復同等治療量的 50%。計入：比較表把自療算進快速治療。" },
+  PRIEST = { label = "神聖束縛", tip = "對他人施放（含自療）", ids = { 1328569 }, names = { "聖光束縛", "神聖束縛" },
+    help = "對他人施放快速治療時，自己也回復治療量的 50%。群補固定顯示兩人合計，勾選後單補也計入自療。" },
   SHAMAN = { label = "激流加成", tip = "目標有激流",
     help = "目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。" },
   DRUID = { label = "綻放", tip = "含綻放", ids = { 1328621 }, names = { "綻放", "盛放", "花開" },
@@ -570,7 +570,7 @@ local function compute()
           end
         end
         -- 情境加成（不在技能說明裡）
-        local sitAdd = 0
+        local targetHeal, sitAdd = per, 0
         row.oathRatio = nil
         if ctx.class == "PALADIN" then
           -- 聖光誓約，遊戲內實測（33、34 級）：固定量也乘治療之光等加成（聖光術 507–568＋220×1.12，實測 766／808／815）；
@@ -580,7 +580,7 @@ local function compute()
           row.oathRatio = math.max(0, math.min(1, 1 - (ctx.level - row.learn - 12) * 0.05))
           sitAdd = ((oath and not oath.unknown and oath[f.key]) or 0) * mult * row.oathRatio
         elseif ctx.class == "PRIEST" and ctx.talents.sitLearned and f.key == "fh" then
-          sitAdd = per * 0.5 -- 聖光束縛：快速治療施放在別人身上時自己回復 50%
+          sitAdd = per * 0.5 -- 神聖束縛：快速治療施放在別人身上時自己回復 50%
         elseif ctx.class == "SHAMAN" and ctx.ripKnown and f.key == "ch" then
           sitAdd = per * 0.25 -- 激流：對有激流的目標直接施放治療鍊 +25%（只算第一跳）
         elseif ctx.class == "DRUID" and ctx.talents.sitLearned and (f.key == "rejuv" or f.key == "rgh") then
@@ -638,6 +638,20 @@ local function compute()
           row.hpm = manaEff > 0 and total / manaEff or 0
           row.hpmT = row.hpm
         end
+        -- 群補專用的比較列，不改單補、模擬或法術書的原始列。一次施法只補目標和自己。
+        if f.key == "fh" and sitAdd > 0 then
+          local b = {}
+          for k, v in pairs(row) do b[k] = v end
+          b.key, b.label = "fhBinding", row.label .. L["＋"] .. L[SIT.PRIEST.label]
+          b.targets, b.withOath = 2, true
+          b.perHeal = targetHeal
+          b.totalHeal = b.perHeal + sitAdd
+          b.shown = b.totalHeal
+          b.hps = t > 0 and b.shown / t or 0
+          b.hpm = manaEff > 0 and b.shown / manaEff or 0
+          b.hpsT, b.hpmT = b.hps, b.hpm
+          row.binding = b
+        end
         table.insert(rows, row)
         if row.id then byId[row.id] = byId[row.id] or {}; table.insert(byId[row.id], row) end
       end
@@ -678,7 +692,10 @@ end
 
 local SORT_LABEL = { hps = "HPS", hpm = "HPM", heal = "有效量" }
 
-local function skillOf(r) return r.f.ids and r.f.ids[1] or r.key end
+local function skillOf(r)
+  if r.key == "fhBinding" then return SIT.PRIEST.ids[1] end -- 與單補快速治療分開篩選
+  return r.f.ids and r.f.ids[1] or r.key
+end
 -- raw：不套篩選（篩選選單列技能用）
 local function filterRows(rows, mode, raw)
   local list, src, hidden = {}, { unpack(rows) }, false
@@ -688,6 +705,7 @@ local function filterRows(rows, mode, raw)
     local ok
     if mode == "cd" then ok = r.isCd
     elseif r.isCd then ok = false
+    elseif mode == "group" and r.binding then r, ok = r.binding, true
     elseif mode == "group" then ok = f.group or r.spread
     else ok = not f.group end
     if ok then
@@ -1488,6 +1506,9 @@ end
 
 -- 拆解行（提示「標準」以上）：直接＋HoT 分開、HoT 輪流掛、盾輪流上、冷卻技能的冷卻時間
 local function breakdown(r)
+  if r.key == "fhBinding" then
+    return string.format(L["目標 %s ＋ 自療 %s"], fint(r.perHeal), fint(r.oathAdd))
+  end
   local busy = math.max(r.cast, r.f.gcd)
   local spread = r.spread and r.targets > 1 -- 群補模式輪流鋪：主數字已經是輪流的算法，不再列輪流那行
   if r.isCd then
@@ -1516,7 +1537,7 @@ local function addTooltip(tt, id)
   compute() -- 治療效果、增益可能改變，重新算
   local rows = scan.byId[id]
   if not rows then return end
-  local cat = rows[1].isCd and "cd" or (rows[1].f.group or (rows[1].spread and db.mode == "group")) and "group" or "single"
+  local cat = rows[1].isCd and "cd" or (rows[1].f.group or ((rows[1].spread or rows[1].binding) and db.mode == "group")) and "group" or "single"
   local bh, bm
   for _, r in ipairs(filterRows(scan.rows, cat)) do
     if r.f.kind ~= "absorb" then
@@ -1527,6 +1548,7 @@ local function addTooltip(tt, id)
   local catName = ({ single = L["單補"], group = L["群補"], cd = L["冷卻"] })[cat]
   local firstLine = (tt.NumLines and tt:NumLines() or 0) + 1
   for _, r in ipairs(rows) do
+    if cat == "group" and r.binding then r = r.binding end
     local tag = r.f.kind == "absorb" and L["（吸收）"] or ((r.f.group or r.f.key == "bh" or r.targets > 1) and string.format(L["（%d人）"], r.targets) or "")
     local sit = SIT[playerClass()]
     if r.withOath and sit then tag = L["（"] .. L[sit.tip] .. L["）"] end
@@ -2207,7 +2229,7 @@ local function buildFrame()
       GameTooltip:AddDoubleLine(L["學習等級"], tostring(r.learn), .8, .8, .8, 1, 1, 1)
       if r.down < 0.9995 then GameTooltip:AddDoubleLine(L["降級"], string.format(L["治療效果只算 %d%%"], math.floor(r.down * 100 + .5)), .8, .8, .8, 1, .6, .3) end
       if r.cd > 0 then GameTooltip:AddDoubleLine(L["冷卻"], fmt1(r.cd) .. L[" 秒"], .8, .8, .8, 1, 1, 1) end
-      if r.oathAdd and r.oathAdd > 0 then
+      if r.key ~= "fhBinding" and r.oathAdd and r.oathAdd > 0 then
         local sit = SIT[playerClass()]
         GameTooltip:AddDoubleLine(sit and L[sit.label] or "", "+" .. fint(r.oathAdd) .. (r.oathRatio and string.format(L["（%d%%）"], math.floor(r.oathRatio * 100 + .5)) or ""), .8, .8, .8, 1, 1, 1)
       end
@@ -2488,7 +2510,8 @@ local function debugDump()
   local sit = SIT[class]
   if sit and class ~= "PALADIN" then
     local has = ctx.talents.sitLearned or (class == "SHAMAN" and ctx.ripKnown)
-    msg(L[sit.label] .. L["："] .. (has and (L["有"] .. (db.oath and L["（比較表已計入）"] or L["（比較表未計入）"])) or L["沒偵測到"]))
+    local included = db.oath or (class == "PRIEST" and db.mode == "group")
+    msg(L[sit.label] .. L["："] .. (has and (L["有"] .. (included and L["（比較表已計入）"] or L["（比較表未計入）"])) or L["沒偵測到"]))
   end
   local keys, anyFound = {}, false
   for k, st in pairs(scan.families) do table.insert(keys, k); if st.maxRank > 0 then anyFound = true end end
