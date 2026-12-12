@@ -7,7 +7,7 @@ import { fileURLToPath } from 'url';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
-const m = html.match(/const DATA = (\{.*?\});\n/s);
+const m = html.match(/const DATA = (\{.*?\});\r?\n/s);
 if (!m) throw new Error('index.html 裡找不到 DATA');
 const D = JSON.parse(m[1]);
 
@@ -65,6 +65,7 @@ for (const [prof, vs] of Object.entries(D.variants)) {
     out.push('        recipes = { ' + Object.entries(v.recipes).map(([r, idx]) => `[${r}] = { ${idx.map(i => i + 1).join(', ')} }`).join(', ') + ' },');
     out.push('        tools = { ' + v.tools.join(', ') + ' },');
     out.push('        yields = { ' + Object.entries(v.yields || {}).map(([id, n]) => `[${id}] = ${n}`).join(', ') + ' },');
+    if (v.avg) out.push('        avg = { ' + Object.entries(v.avg).map(([id, n]) => `[${id}] = ${n}`).join(', ') + ' },');
     out.push('      },');
   }
   out.push('    },');

@@ -114,6 +114,7 @@ NS.locales.ptBR = {
   ["訓練師"] = "Instrutor",
   ["商人"] = "Comerciante",
   ["拍賣行"] = "Casa de leilões",
+  ["新年慶典任務"] = "Missão (Festival da Lua)",
   ["%s（商人）"] = "%s (comerciante)",
 
   -- 狀態列、總計

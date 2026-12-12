@@ -114,6 +114,7 @@ NS.locales.esMX = {
   ["訓練師"] = "Instructor",
   ["商人"] = "Vendedor",
   ["拍賣行"] = "Casa de subastas",
+  ["新年慶典任務"] = "Misión (Festival Lunar)",
   ["%s（商人）"] = "%s (vendedor)",
 
   -- 狀態列、總計

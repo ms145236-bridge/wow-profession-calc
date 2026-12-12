@@ -4,6 +4,7 @@ import { createRequire } from 'module';
 const require = createRequire(import.meta.url);
 const { calcRoute } = require('./calc.js');
 import { applyHotfix } from './hotfix.mjs';
+import { applyFacts } from './game-facts.mjs';
 const raw = JSON.parse(fs.readFileSync('raw.json', 'utf8'));
 const tw = JSON.parse(fs.readFileSync('tw.json', 'utf8'));
 const npc = fs.existsSync('npc.json') ? JSON.parse(fs.readFileSync('npc.json', 'utf8')) : {};
@@ -50,7 +51,7 @@ for (const [pool, profs] of Object.entries(raw.pools)) {
         recipes[m.id] = idx;
       } else if (!consumed.has(m.id)) tools.push(m.id);
     }
-    // 推算產量
+    // 從原站材料清單反推產量：後面沒用到的成品推不出來，只拿來跟原站清單對帳；實際產量最後由 applyFacts 照配方表填
     const yields = {};
     const prodSteps = {}; steps.forEach(s => { if (s.k === 'i') (prodSteps[s.id] = prodSteps[s.id] || []).push(s); });
     for (const [id, ss] of Object.entries(prodSteps)) {
@@ -78,6 +79,7 @@ for (const [pool, profs] of Object.entries(raw.pools)) {
 }
 out.npcs = npc;
 for (const [prof, v] of Object.entries(votes)) { out.defaultVariant[prof] = +Object.entries(v).sort((a, b) => b[1] - a[1])[0][0]; console.error(prof, '候選路線', out.variants[prof].length); }
+applyFacts(out);
 out.fetched = new Date(raw.fetched).toLocaleString('zh-TW',{timeZone:'Asia/Taipei',hour12:false});
 console.error('驗證不一致的路線數：', bad);
 fs.writeFileSync('data.json', JSON.stringify(out));

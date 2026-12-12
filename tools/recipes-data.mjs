@@ -29,9 +29,13 @@ const HOTFIX = {
 // 12/11 熱修再砍鍊金材料（26 個配方，四種精煉藥劑 20+6、部分改用水晶瓶）：push 114992 → recipes-hotfix-1211.json；後面的檔案覆蓋前面的
 const hotfixFiles = ['1208', '1211'].map(d => JSON.parse(fs.readFileSync(new URL(`./recipes-hotfix-${d}.json`, import.meta.url), 'utf8')));
 for (const [id, m] of Object.entries(Object.assign({}, HOTFIX, ...hotfixFiles))) mats.set(id, m);
-const made = new Map();
+const made = new Map(), range = new Map(); // range：產量有浮動的配方（基準 ×（1 ± Variance/2）四捨五入，和 Wowhead 的產量範圍一致）
 for (const e of effects.filter(e => e.Effect === '24' && e.DifficultyID === '0').sort((a, b) => a.EffectIndex - b.EffectIndex))
-  if (!made.has(e.SpellID)) made.set(e.SpellID, [+e.EffectItemType, Math.max(1, Math.round(+e.EffectBasePointsF))]);
+  if (!made.has(e.SpellID)) {
+    const n = +e.EffectBasePointsF, d = n * e.Variance / 2;
+    made.set(e.SpellID, [+e.EffectItemType, Math.max(1, Math.round(n))]);
+    if (d) range.set(+e.SpellID, [Math.round(n - d), Math.round(n + d)]);
+  }
 
 const out = new Map();
 for (const a of abilities) {
@@ -45,5 +49,7 @@ const lines = [...out].sort((a, b) => a[0] - b[0])
 fs.writeFileSync(new URL('../addon/ShengProfession/Recipes.lua', import.meta.url),
   `-- 由 tools/recipes-data.mjs 從 wago.tools 的 WoW Forever ${build} 遊戲檔產生（加上 HOTFIX 覆蓋），請勿手改。\n` +
   `-- [法術] = { 專業, 產物（0＝附魔這類沒有產物）, 一次做幾個, 材料, 數量, 材料, 數量 ... }\n` +
-  `ShengProfession_RecipesBuild = "${build}"\nShengProfession_Recipes = {\n${lines.join('\n')}\n}\n`);
+  `ShengProfession_RecipesBuild = "${build}"\nShengProfession_Recipes = {\n${lines.join('\n')}\n}\n` +
+  `-- 產量有浮動的：[法術] = { 最少, 最多 }（上面寫的是平均）\nShengProfession_RecipesRange = {\n` +
+  `${[...range].filter(([id]) => out.has(id)).sort((a, b) => a[0] - b[0]).map(([id, r]) => `  [${id}] = { ${r.join(', ')} },`).join('\n')}\n}\n`);
 console.log(`wowf ${build}: ${out.size} 個配方`);

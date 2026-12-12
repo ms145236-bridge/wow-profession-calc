@@ -288,7 +288,7 @@ function readAuctionator(buf, wanted) {
 
 // ── 頁面 ────────────────────────────────────────────────────────────
 const PROFS = [['alchemy','鍊金術'],['blacksmithing','鍛造'],['enchanting','附魔'],['engineering','工程學'],['leatherworking','製皮'],['tailoring','裁縫'],['cooking','烹飪'],['first-aid','急救']];
-const SRC = {'训练师':'訓練師','商人':'商人','拍卖行':'拍賣行'};
+const SRC = {'训练师':'訓練師','商人':'商人','拍卖行':'拍賣行','春节任务':'新年慶典任務'};
 const $ = id => document.getElementById(id);
 const store = { get(k,d){ try{ const v=localStorage.getItem('pl.'+k); return v==null?d:JSON.parse(v);}catch(e){return d} }, set(k,v){ try{ v==null?localStorage.removeItem('pl.'+k):localStorage.setItem('pl.'+k,JSON.stringify(v)); }catch(e){} } };
 let state = { prof: store.get('prof','alchemy'), from: store.get('from',1), to: store.get('to',300) };
@@ -399,7 +399,7 @@ function render(){
   const list = r.list.slice().sort((a,b)=>order[a.kind]-order[b.kind]);
   $('shop').innerHTML = list.map(it=>{
     const vendor = DATA.vendor[it.id] != null;
-    const tag = (it.kind==='recipe' ? '<span class="tag r">配方</span>' : '') + (vendor ? '<span class="tag v">商人</span>' : '<span class="tag">拍賣行</span>');
+    const tag = (it.kind==='recipe' ? '<span class="tag r">配方</span>' : '') + (vendor ? '<span class="tag v">商人</span>' : `<span class="tag">${(route.recipes[it.id]||[]).some(i=>route.steps[i].src==='春节任务') ? SRC['春节任务'] : '拍賣行'}</span>`);
     const key = state.prof+':'+it.id;
     const hasP = price(it.id) != null;
     const unit = hasP ? money(it.unit) : `<span class="na">${hasScan ? '掃描沒有' : '—'}</span>`;

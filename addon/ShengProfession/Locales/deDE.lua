@@ -114,6 +114,7 @@ NS.locales.deDE = {
   ["訓練師"] = "Lehrer",
   ["商人"] = "Händler",
   ["拍賣行"] = "Auktionshaus",
+  ["新年慶典任務"] = "Quest (Mondfest)",
   ["%s（商人）"] = "%s (Händler)",
 
   -- 狀態列、總計
