@@ -126,14 +126,14 @@ code{background:#0b0a08;border:1px solid var(--line);border-radius:4px;padding:1
     <p><b>有效量</b> ＝（基礎平均 ＋ 治療效果 × 係數 × 降級係數）× 對應加成。治療加成% 不乘真言術：盾；吸收加成% 只乘盾。</p>
     <p><b>HPS</b> ＝ 顯示的有效量 ÷ 速率分母。分母有三種：<b>施法占用</b>＝max(施法或引導時間, GCD)；<b>效果期間</b>＝HoT 用持續時間，直接治療用施法占用；<b>冷卻上限</b>＝max(CD, 施法占用)。<b>HPM</b> ＝ 有效量 ÷ 實際法力。</p>
     <p><b>降級衰減</b>（ForeverChanges 依 Beta 實測）：學會該階技能後 17 級內不打折，之後每多 1 級，係數 −5%，學會後 37 級歸零。只扣「治療效果 × 係數」那一段，基礎量不扣。經典版「低於 20 級的技能再打折」的規則，永恆沒有（永恆客戶端每一階都存完整係數）。</p>
-    <p><b>群補</b>：治療禱言、神聖新星、野性成長、寧靜、聖光守望、愈合禱言＝每人量 × 目標數；治療鏈＝1 ＋ 0.5 ＋ 0.25（每跳減半）。束縛治療在單補表顯示「單側 ×2」，HPS／HPM 用兩人總量。</p>
+    <p><b>群補</b>：治療禱言、神聖新星、野性成長、寧靜、聖光守望、愈合禱言＝每人量 × 目標數；治療鏈＝1 ＋ 0.5 ＋ 0.25（每跳減半）。野性成長按五名隊員估算，不含寵物。束縛治療在單補表顯示「單側 ×2」，HPS／HPM 用兩人總量。</p>
     <p>不含爆擊、溢補與被覆蓋的 HoT；HoT 假設完整跑完。</p>
   </div>
 
   <h2>來源與注意事項</h2>
   <div class="fine">
-    <p>數值以 ForeverChanges 1.60.1.70790 為主，核對時間 2026-11-06（台北時間）。不混用經典版與現行版資料。「可靠」欄：<span class="tag ok">已交叉核對</span> <span class="tag mid">單一來源待核</span> <span class="tag bad">係數未確認</span>。</p>
-    <p><b>聖光誓約</b>（Oath of Light）對誓約目標的固定加成，依遊戲內實測（33 級聖騎，2026-11-11）：加成 ＝ 60 級上限（聖光術 400、聖光閃現 115、神聖震擊 230）× 你的等級 ÷ 60，小數捨去，33 級即 220／63／126，與天賦說明一致；會再乘上治療之光等治療加成 %（不受裝備影響）；比例 ＝ 1 −（你的等級 − 技能學會等級 − 12）× 5%：比技能高 12 級以內拿全部，之後每多 1 級少 5%，高 32 級以後就沒有（33、34 級實測）。愈合的 HoT 只有 1 階（91）和 9 階（994）有客戶端數值，2～8 階不列；HoT 係數未公開，預設 0。</p>
+    <p>數值逐階比對永恆 DB2 1.60.1.71346，核對時間 2026-12-12（台北時間）。不混用經典版與現行版資料。「可靠」欄：<span class="tag ok">已交叉核對</span>。</p>
+    <p><b>聖光誓約</b>（Oath of Light）對誓約目標的固定加成，依遊戲內實測（33 級聖騎，2026-11-11）：加成 ＝ 60 級上限（聖光術 400、聖光閃現 115、神聖震擊 230）× 你的等級 ÷ 60，小數捨去，33 級即 220／63／126，與天賦說明一致；會再乘上治療之光等治療加成 %（不受裝備影響）；比例 ＝ 1 −（你的等級 − 技能學會等級 − 12）× 5%：比技能高 12 級以內拿全部，之後每多 1 級少 5%，高 32 級以後就沒有（33、34 級實測）。愈合的直接治療係數 0.286、完整 HoT 係數 0.497 分開計算。</p>
     <p>資料改在 <code>healer-data.js</code>，計算邏輯在本頁。
       <a href="https://foreverchanges.pro/zh-cn/downrank-calculator" target="_blank" rel="noopener">ForeverChanges 降級計算器</a> ·
       <a href="https://foreverchanges.pro/class/priest" target="_blank" rel="noopener">ForeverChanges 牧師變更</a></p>
@@ -249,7 +249,7 @@ const numField = (src, k, label, extra = '') => `<label class="f">${label}<input
 const toggle = (src, k, label) => `<label class="t"><input type="checkbox" data-src="${src}" data-k="${k}" ${(src === 'p' ? P() : view)[k] ? 'checked' : ''}><span>${label}</span></label>`;
 const seg = (k, opts) => opts.map(([v, l]) => `<button type="button" data-seg="${k}" data-v="${v}" aria-pressed="${view[k] === v}">${l}</button>`).join('');
 const RATE_LABEL = { cast: '施法占用', effect: '效果期間', cooldown: '冷卻上限' };
-const REL_CLASS = { '已交叉核對': 'ok', '單一來源待核': 'mid', '係數未確認': 'bad' };
+const REL_CLASS = { '已交叉核對': 'ok', '係數未確認': 'bad' };
 
 function renderControls() {
   const spec = view.spec, isPriest = spec === 'priest_holy' || spec === 'priest_disc';
@@ -301,7 +301,7 @@ function renderTable() {
       <td class="num">${r.learnLevel}</td><td class="hide-m">${kind}</td><td class="num hide-m">${r.healMin === r.healMax ? r.healMin : r.healMin + '–' + r.healMax}</td>
       <td class="num">${amt}</td><td class="num">${fmtInt(r.manaEff)}</td><td class="num hide-m">${r.cd > 0 ? r.cd : '—'}</td>
       <td class="num">${fmt(r.timeEff, 1)}</td><td class="num"><b>${fmt(r.hps, 1)}</b></td><td class="num">${fmt(r.hpm, 2)}</td>
-      <td class="hide-m"><span class="tag ${REL_CLASS[r.reliability] || ''}">${esc(r.reliability)}</span></td></tr>`;
+      <td class="hide-m">${[r.reliability, r.coeffReliability].filter(Boolean).map(l => `<span class="tag ${REL_CLASS[l] || ''}">${esc(l)}</span>`).join(' ')}</td></tr>`;
   }).join('') : '<tr><td colspan="11" class="empty">這個篩選條件下沒有技能。可以在進階選項打開「含冷卻技能」，或切換單補／群補。</td></tr>';
 
   const lead = `${g ? `群補 · ${view.groupMetric === 'total' ? '總量' : '每人／首跳'}` : '單補'} · ${RATE_LABEL[view.rateMode]} · ${level} 級${view.includeCd ? '' : ' · 已排除冷卻技能'}`;
