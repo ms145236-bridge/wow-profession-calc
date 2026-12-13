@@ -1,7 +1,7 @@
 **專案名稱：** 阿聖練等幫手 ShengLeveling
 **授權（License）：** GPL-3.0（路線資料使用 Questie／QuestieDB 的資料，必須是 GPL-3.0）
 **系列：** 阿聖 Sheng（另有 阿聖治療幫手 ShengHealing、阿聖專業幫手 ShengProfession）
-**摘要（Summary，一行）：** Horde and Alliance 1–60 guides for WoW Forever with travel tips, dungeon prerequisites, Onyxia attunement and solo farming spots. Preview affected follow-up quests before skipping in the 1.16 beta.
+**摘要（Summary，一行）：** Horde and Alliance 1–60 guides for WoW Forever with travel tips, dungeon prerequisites, Onyxia attunement and solo farming spots. Preview affected follow-up quests before skipping.
 **分類：** Quests & Leveling、Map & Minimap
 **語言：** 支援 10 種語系，預設跟隨遊戲語言。
 **選用相依（Optional dependency）：** Questie（地圖標點）、WaypointUI（箭頭導航）
@@ -17,7 +17,7 @@ Horde and Alliance 1–60 leveling route. No guide to look up, no guessing where
 **Step bar**
 - Shows only the current step; accepting, killing and turning in move it forward.
 - Quests close to where you are heading are listed underneath so you can do them together.
-- **Skip preview (1.16 beta)** — If skipping a quest would also skip follow-ups, review their names and IDs first. Use the arrows or mouse wheel to change pages. Choose **Yes** to skip, or **No** or **Esc** to keep your progress.
+- **Skip preview** — If skipping a quest would also skip follow-ups, review their names and IDs first. Use the arrows or mouse wheel to change pages. Choose **Yes** to skip, or **No** or **Esc** to keep your progress.
 - **On-the-way quests**: kill and collect quests whose mobs are spread over a zone are marked **Roam** and stay at the bottom of the bar with their progress. They don't take over the current step; kill them as you pass and they are turned in once done. Quests that unlock follow-ups are still done in order.
 - Reads your quest log to work out where you are, so going out of order or to the wrong place realigns on its own. Missed quests are listed.
 - Starting zone is your choice, not tied to race; class quests only for your class.
@@ -98,7 +98,7 @@ Horde and Alliance 1–60 leveling route. No guide to look up, no guessing where
 **步驟列**
 - 只顯示目前該做的事，接、殺、交任務後自動往下走。
 - 往目的地附近可以一起做的任務列在下面。
-- **略過前確認（1.16 測試版）**　略過任務會連帶影響後續時，先列出任務名稱和編號。用箭頭或滾輪翻頁，按「是」才略過，按「否」或 Esc 保留進度。
+- **略過前確認**　略過任務會連帶影響後續時，先列出任務名稱和編號。用箭頭或滾輪翻頁，按「是」才略過，按「否」或 Esc 保留進度。
 - **順路任務**：怪散在整區的殺怪、收集任務標成「順」，常駐在步驟列下方顯示進度，不搶目前步驟，路上遇到就打，打完才排去交；會開後續任務的照順序先做。
 - 照任務日誌判斷你走到哪，跳著做、跑錯地方都會自己對齊；漏掉的任務會列出來。
 - 新手村可以自選，不綁種族；職業任務只顯示你這個職業的。
