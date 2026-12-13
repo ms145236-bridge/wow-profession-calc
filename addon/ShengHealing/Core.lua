@@ -509,7 +509,7 @@ local function readRank(st, r, id, ctx)
   return row
 end
 
-local function compute()
+local function compute(forAnalysis)
   ensureDB()
   -- 戰鬥中治療效果、精神、回藍等是秘密值，拿來比較會報錯（還會讓介面功能被擋）：直接沿用戰鬥前算好的結果
   if InCombatLockdown and InCombatLockdown() and scan.rows and scan.ctx then return scan.rows, scan.ctx end
@@ -587,7 +587,8 @@ local function compute()
           sitAdd = ctx.spirit -- 綻放：HoT 自然結束時回復精神的 100%
         end
         row.oathAdd = sitAdd
-        row.withOath = db.oath and sitAdd > 0 or nil
+        -- 神聖束縛回的是牧師本人。分析的坦克補量、選階 HPS/HPM 都只能用目標那一份。
+        row.withOath = db.oath and sitAdd > 0 and not (forAnalysis and f.key == "fh") or nil
         row.perHeal = per
         local occupy = f.kind == "channel" and math.max(row.cast, row.dur or 0, f.gcd) or math.max(row.cast, f.gcd)
         -- 單體 HoT（含癒合這種直接＋HoT）在群補模式：持續時間內能輪流施放給幾個人（每次占用施法時間／公共冷卻，有冷卻就受冷卻限制），
@@ -639,7 +640,7 @@ local function compute()
           row.hpmT = row.hpm
         end
         -- 群補專用的比較列，不改單補、模擬或法術書的原始列。一次施法只補目標和自己。
-        if f.key == "fh" and sitAdd > 0 then
+        if not forAnalysis and f.key == "fh" and sitAdd > 0 then
           local b = {}
           for k, v in pairs(row) do b[k] = v end
           b.key, b.label = "fhBinding", row.label .. L["＋"] .. L[SIT.PRIEST.label]
@@ -681,7 +682,8 @@ local function compute()
     byId = {}
     for _, r in ipairs(rows) do if r.id then byId[r.id] = byId[r.id] or {}; table.insert(byId[r.id], r) end end
   end
-  scan.rows, scan.byId, scan.ctx = rows, byId, ctx
+  -- 戰鬥中比較表和提示會沿用最後一次脫戰快取，別讓模擬覆蓋它。
+  if not forAnalysis then scan.rows, scan.byId, scan.ctx = rows, byId, ctx end
   if scan.missingDesc and scan.unmatchedRetry < 3 then
     -- 技能說明還沒載入：稍後再讀一次
     scan.unmatchedRetry = scan.unmatchedRetry + 1
@@ -772,7 +774,7 @@ end
 local function analyze()
   local env, err = anaEnv()
   if not env then return { err = err } end
-  local rows = compute()
+  local rows = compute(true)
   local regenI, regenA, maxMana, critMul = env.regenI, env.regenA, env.maxMana, env.critMul
   local TICK = math.floor(3 / DT + 0.5)
   local steps = math.floor(db.fight / DT + 0.5)
@@ -1014,7 +1016,7 @@ end
 local function analyzeGroup()
   local env, err = anaEnv()
   if not env then return { err = err, group = true } end
-  local rows, ctx = compute()
+  local rows, ctx = compute(true)
   local critMul, maxMana, regenI, regenA = env.critMul, env.maxMana, env.regenI, env.regenA
   local function st(x) return math.floor(x / DT + 0.5) end
   local TICK, steps, N = st(3), st(db.gFight), db.gN

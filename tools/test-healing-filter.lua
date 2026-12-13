@@ -74,7 +74,7 @@ function GetNumTalentTabs() return 1 end
 function GetNumTalents() return 1 end
 function GetTalentInfo() return "神聖束縛",nil,nil,nil,learned,1 end
 HealHPSCharDB={mode="group",targets=10,sort="heal"}
-local init,compute,selectRows,entries,detail,api=assert(loadstring(source.."\nreturn ensureDB,compute,filterRows,filterEntries,breakdown,API"))("ShengHealing",{UI={}})
+local init,compute,selectRows,entries,detail,api,tank,group,parseOath=assert(loadstring(source.."\nreturn ensureDB,compute,filterRows,filterEntries,breakdown,API,analyze,analyzeGroup,parseOath"))("ShengHealing",{UI={}})
 api.Spellbook=function() return {{id=2061,name="快速治療",sub="等級 7"}} end
 api.Desc=function() return "快速治療" end
 local db=init()
@@ -128,6 +128,34 @@ function GetTalentInfo() return "聖光束縛",nil,nil,nil,learned,1 end
 rows=compute()
 local best=selectRows(rows,"group")[1]
 assert(best.rank==7 and math.abs(best.totalHeal-(825+500*.429)*1.5)<1e-6)
+-- Only the ally receives Flash Heal. The priest's self-heal must not affect tank
+-- survival, mana estimates or the choice of emergency spell in the group sim.
+function GetManaRegen() return 70,20 end
+function UnitPowerMax() return 6000 end
+db.mode="analysis"
+db.fight=30
+db.anaHit=650
+local function simulate(withSelf)
+  db.oath=withSelf
+  local out={}
+  for _,r in ipairs(tank().list) do
+    out[#out+1]=table.concat({r.name,r.healed,r.mana,r.minPct,r.dead or 0,r.casts},"/")
+  end
+  assert(#out>=7)
+  local g=assert(group().list[1])
+  return table.concat(out,"|"),g.E.r.hps,g.M.r.hpm
+end
+local off,offHps,offHpm=simulate(false)
+local on,onHps,onHpm=simulate(true)
+assert(off==on,"Holy Binding self-heal leaked into tank simulation")
+assert(offHps==onHps and offHpm==onHpm,"Holy Binding affected group spell ranking")
+assert(math.abs(onHps-(825+500*.429)/1.5)<1e-6)
+-- Synthetic tooltip examples. The amounts must come from the tooltip.
+for _,amounts in ipairs({{400,175,345},{400,350,600}}) do
+  local oath=parseOath("聖光術、聖光閃現和神聖震擊分別提高 "..table.concat(amounts,"、"))
+  assert(oath.hl==amounts[1] and oath.fol==amounts[2] and oath.hs==amounts[3])
+end
+print("Priest simulation isolation and Oath tooltip parsing passed")
 function InCombatLockdown() return true end
 function GetSpellBonusHealing() error("read bonus in combat") end
 assert(selectRows(compute(),"group")[1].totalHeal==best.totalHeal)
