@@ -1,5 +1,7 @@
 # HealHPS 永恆版技能查證
 
+> **2026-12-15 [正式熱修](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/1)**。下方為歷史查證。新版神聖震擊與懺悟基礎治療量加倍，聖光戒備耗魔降低 20%。滿級誓言加成依序為聖光術 600、閃現 350、震擊 600。激流冷卻 8 秒，按第 0、3、6、9、12、15 秒共六跳估算，每跳係數 20%。治療鍊對帶有自身激流的第一目標增加 50%，後兩跳是否連帶增加仍待實測。各階數值見 `healer-data.js` 和 `tools/check-healer-db2.mjs`。
+
 ## 不一致清單
 
 **癒合 9 階每次消耗 525 法力。** Classic Era 同階是 880 法力。永恆版 1–9 階依序是 70、125、170、210、250、305、370、445、525。 [Wowhead 台服 9858](https://www.wowhead.com/forever/tw/spell=9858) · [Wowhead 版本差異](https://www.wowhead.com/forever/changes/spellbook/druid/regrowth)

@@ -57,7 +57,7 @@ HoT 91/21s（客戶端）；直接 0.286、HoT 0.497｜HoT 91 over 21 sec (clien
 引導；每人總量；長CD｜Channeled; total per person; long cooldown｜引导法术，每人总治疗量，冷却较长。
 cast 3s＋CD 6（ForeverChanges）；舊 Wiki 瞬發已否｜3 sec cast + 6 sec cooldown (ForeverChanges); not instant｜施法3秒，冷却6秒（ForeverChanges），不是瞬发。
 第1跳=基礎；總量1+0.5+0.25｜First jump = base; total 1 + 0.5 + 0.25｜第一跳是基础治疗量，总量为1＋0.5＋0.25。
-僅HoT；CD 12；無瞬發｜HoT only; 12 sec cooldown; no direct heal｜仅持续治疗，冷却12秒，无直接治疗。
+立即首跳，之後每 3 秒一跳，持續 15 秒；CD 8｜Heals immediately, then every 3 sec for 15 sec. 8 sec cooldown.｜立即治疗一次，之后每3秒治疗一次，持续15秒。冷却8秒。
 聖光誓約｜Oath of Light｜圣光誓约
 誓約目標｜Oath target｜誓约目标
 對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。｜Flat bonus to Holy Light, Flash of Light and Holy Shock on your Oath target. Included: the table uses Oath target values.｜对誓约目标施放圣光术、圣光闪现和神圣震击时获得固定加成。计入时，比较表使用誓约目标的治疗量。
@@ -66,7 +66,7 @@ cast 3s＋CD 6（ForeverChanges）；舊 Wiki 瞬發已否｜3 sec cast + 6 sec 
 快速治療施放在別人身上時，自己也回復同等治療量的 50%。計入：比較表把自療算進快速治療。｜Flash Heal on someone else also heals you for 50% of the amount. Included: the table adds the self-heal to Flash Heal.｜对别人施放快速治疗时，也为你恢复治疗量的50%。计入时，比较表把自疗加到快速治疗中。
 激流加成｜Riptide bonus｜激流加成
 目標有激流｜Target has Riptide｜目标有激流
-目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。｜Chain Heal cast on a target with your Riptide heals 25% more (first jump only). Included: the table uses this value.｜对带有你的激流的目标直接施放治疗链时，第一跳治疗量提高25%。计入时，比较表使用该数值。
+目標身上有你的激流時，直接對他施放的治療鍊效果 +50%（只算第一跳）。計入：比較表改用這個數值。｜If the target has your Riptide, only the first heal of Chain Heal gains 50%. Enable to include this bonus in the table.｜对带有你的激流的目标施放治疗链时，仅第一跳的治疗量提高50%。勾选后，比较表会计入此加成。
 綻放｜Bloom｜绽放
 含綻放｜With Bloom｜包含绽放
 回春術、癒合的 HoT 自然結束時，目標再回復你精神 100% 的生命（被驅散只有 50%）。計入：比較表把它算進回春術和癒合（含HoT）。｜When your Rejuvenation or Regrowth HoT expires, the target heals for 100% of your Spirit (50% if dispelled). Included: the table adds it to Rejuvenation and Regrowth.｜你的回春术或愈合的持续治疗结束时，目标恢复等同于你精神值100%的生命值（被驱散时为50%）。计入时，比较表包含这部分治疗。

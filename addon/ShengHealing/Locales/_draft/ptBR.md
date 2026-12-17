@@ -57,7 +57,7 @@ HoT 91/21s（客戶端）；直接 0.286、HoT 0.497｜HoT 91 over 21 sec (clien
 引導；每人總量；長CD｜Channeled; total per person; long cooldown｜Canalizado. Total por pessoa. Recarga longa.
 cast 3s＋CD 6（ForeverChanges）；舊 Wiki 瞬發已否｜3 sec cast + 6 sec cooldown (ForeverChanges); not instant｜Lançamento de 3 s e recarga de 6 s (ForeverChanges). Não é instantâneo.
 第1跳=基礎；總量1+0.5+0.25｜First jump = base; total 1 + 0.5 + 0.25｜Primeiro salto: valor base. Total: 1 + 0,5 + 0,25.
-僅HoT；CD 12；無瞬發｜HoT only; 12 sec cooldown; no direct heal｜Apenas cura periódica. Recarga de 12 s. Sem cura direta.
+立即首跳，之後每 3 秒一跳，持續 15 秒；CD 8｜Heals immediately, then every 3 sec for 15 sec. 8 sec cooldown.｜Cura imediatamente e depois a cada 3 s por 15 s. Recarga de 8 s.
 聖光誓約｜Oath of Light｜Juramento de Luz
 誓約目標｜Oath target｜Alvo do juramento
 對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。｜Flat bonus to Holy Light, Flash of Light and Holy Shock on your Oath target. Included: the table uses Oath target values.｜Bônus fixo de Luz Sagrada, Clarão de Luz e Choque Sagrado no alvo do juramento. Se ativo, o comparativo usa esses valores.
@@ -66,7 +66,7 @@ cast 3s＋CD 6（ForeverChanges）；舊 Wiki 瞬發已否｜3 sec cast + 6 sec 
 快速治療施放在別人身上時，自己也回復同等治療量的 50%。計入：比較表把自療算進快速治療。｜Flash Heal on someone else also heals you for 50% of the amount. Included: the table adds the self-heal to Flash Heal.｜Cura Célere em outra pessoa também cura você em 50% do valor. Se ativo, o comparativo soma a autocura.
 激流加成｜Riptide bonus｜Bônus de Contracorrente
 目標有激流｜Target has Riptide｜Alvo com Contracorrente
-目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。｜Chain Heal cast on a target with your Riptide heals 25% more (first jump only). Included: the table uses this value.｜Cura Encadeada em um alvo com sua Contracorrente cura 25% a mais no primeiro salto. Se ativo, o comparativo usa esse valor.
+目標身上有你的激流時，直接對他施放的治療鍊效果 +50%（只算第一跳）。計入：比較表改用這個數值。｜If the target has your Riptide, only the first heal of Chain Heal gains 50%. Enable to include this bonus in the table.｜Se o alvo tiver sua Contracorrente, só o primeiro salto de Cura Encadeada cura 50% a mais. Ative para incluir esse bônus na tabela.
 綻放｜Bloom｜Florir
 含綻放｜With Bloom｜Com Florir
 回春術、癒合的 HoT 自然結束時，目標再回復你精神 100% 的生命（被驅散只有 50%）。計入：比較表把它算進回春術和癒合（含HoT）。｜When your Rejuvenation or Regrowth HoT expires, the target heals for 100% of your Spirit (50% if dispelled). Included: the table adds it to Rejuvenation and Regrowth.｜Ao expirar a cura periódica de Rejuvenescer ou Recrescimento, o alvo recebe cura igual a 100% do seu Espírito (50% se dissipada). Se ativa, o comparativo inclui essa cura.

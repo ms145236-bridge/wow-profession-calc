@@ -1,5 +1,7 @@
 # 《魔獸世界：永恆》1.60.1 群體治療查證
 
+> **2026-12-15 [正式熱修](https://us.forums.blizzard.com/en/wow/t/wow-forever-hotfixes-december-16-2026/2403040/1)**。下方為歷史查證。新版神聖震擊與懺悟基礎治療量加倍，聖光戒備耗魔降低 20%。滿級誓言加成依序為聖光術 600、閃現 350、震擊 600。激流冷卻 8 秒，按第 0、3、6、9、12、15 秒共六跳估算，每跳係數 20%。治療鍊對帶有自身激流的第一目標增加 50%，後兩跳是否連帶增加仍待實測。各階數值見 `healer-data.js` 和 `tools/check-healer-db2.mjs`。
+
 以永恆客戶端 **1.60.1.70938**、近期伺服器修正和台服法術頁為準。等級欄是可學習／解鎖等級。數值未計裝備、天賦、爆擊、溢補與降階懲罰，另列有等級縮放的提示值。係數用「每名目標、每次實際治療」為單位，週期與跳躍技能另外標明整段或各跳的口徑。服務端腳本的排序、選人或跳數遇到來源衝突時，標【需遊戲實測】。 [Wago 台服 SpellName](https://wago.tools/db2/SpellName/csv?build=1.60.1.70938&locale=zhTW) · [SpellEffect](https://wago.tools/db2/SpellEffect/csv?build=1.60.1.70938&locale=enUS) · [SpellMisc](https://wago.tools/db2/SpellMisc/csv?build=1.60.1.70938&locale=enUS) · [SpellTargetRestrictions](https://wago.tools/db2/SpellTargetRestrictions/csv?build=1.60.1.70938&locale=enUS) · [ForeverChanges 版本紀錄](https://foreverchanges.pro/patch-notes) · [暴雪 11 月伺服器修正](https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-november-11-2026)
 
 ## 各職業主力與人數

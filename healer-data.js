@@ -1,4 +1,5 @@
 // 治療職技能資料（由 forever-healer-hps-calculator.tsx 移植）。要修正數值就改這個檔案。
+// 永恆 2026-12-15 熱修：見 tools/check-healer-db2.mjs。激流總量含第 0 秒和 5 次週期治療，每跳係數 0.2。
 // 欄位：learnLevel 學習等級、mana 法力、cast 施法秒、gcd、cd 冷卻秒、healMin/healMax 基礎量、coeff 治療係數、
 // kind direct|hot|absorb|channel、group 群補、groupModel full_each|chain50|bounce、maxTargets、duration 持續秒、hotBase（愈合HoT）
 function r(p) {
@@ -23,13 +24,13 @@ const SPELLS = [
   r({ id: "fol", name: "聖光閃現", rank: 4, learnLevel: 42, mana: 90, cast: 1.5, healMin: 142, healMax: 160, coeff: 0.429, kind: "direct", group: false, talent: false, specs: ["paladin_holy"], reliability: "已交叉核對" }),
   r({ id: "fol", name: "聖光閃現", rank: 5, learnLevel: 50, mana: 115, cast: 1.5, healMin: 210, healMax: 236, coeff: 0.429, kind: "direct", group: false, talent: false, specs: ["paladin_holy"], reliability: "已交叉核對" }),
   r({ id: "fol", name: "聖光閃現", rank: 6, learnLevel: 58, mana: 140, cast: 1.5, healMin: 286, healMax: 320, coeff: 0.429, kind: "direct", group: false, talent: false, specs: ["paladin_holy"], reliability: "已交叉核對" }),
-  r({ id: "hs", name: "神聖震擊", rank: 1, learnLevel: 30, mana: 160, cast: 0, cd: 10, healMin: 132, healMax: 142, coeff: 0.429, kind: "direct", group: false, talent: true, specs: ["paladin_holy"], reliability: "已交叉核對", note: "CD 10s；永恆治療之光也乘震擊" }),
-  r({ id: "hs", name: "神聖震擊", rank: 2, learnLevel: 40, mana: 225, cast: 0, cd: 10, healMin: 180, healMax: 194, coeff: 0.429, kind: "direct", group: false, talent: true, specs: ["paladin_holy"], reliability: "已交叉核對" }),
-  r({ id: "hs", name: "神聖震擊", rank: 3, learnLevel: 48, mana: 275, cast: 0, cd: 10, healMin: 266, healMax: 286, coeff: 0.429, kind: "direct", group: false, talent: true, specs: ["paladin_holy"], reliability: "已交叉核對" }),
-  r({ id: "hs", name: "神聖震擊", rank: 4, learnLevel: 56, mana: 325, cast: 0, cd: 10, healMin: 369, healMax: 399, coeff: 0.429, kind: "direct", group: false, talent: true, specs: ["paladin_holy"], reliability: "已交叉核對" }),
-  r({ id: "vigil", name: "聖光戒備→震擊", rank: 1, learnLevel: 40, mana: 730, cast: 1.5, cd: 6, healMin: 315, healMax: 333, coeff: 0.143, kind: "direct", group: true, groupModel: "full_each", maxTargets: 5, talent: true, specs: ["paladin_holy"], healPctApplies: false, reliability: "已交叉核對", note: "戒備 CD 6s；只計小隊治療" }),
-  r({ id: "vigil", name: "聖光戒備→震擊", rank: 2, learnLevel: 50, mana: 1000, cast: 1.5, cd: 6, healMin: 473, healMax: 501, coeff: 0.143, kind: "direct", group: true, groupModel: "full_each", maxTargets: 5, talent: true, specs: ["paladin_holy"], healPctApplies: false, reliability: "已交叉核對" }),
-  r({ id: "vigil", name: "聖光戒備→震擊", rank: 3, learnLevel: 60, mana: 1340, cast: 1.5, cd: 6, healMin: 684, healMax: 724, coeff: 0.143, kind: "direct", group: true, groupModel: "full_each", maxTargets: 5, talent: true, specs: ["paladin_holy"], healPctApplies: false, reliability: "已交叉核對", note: "加法力時分母≈3秒" }),
+  r({ id: "hs", name: "神聖震擊", rank: 1, learnLevel: 30, mana: 160, cast: 0, cd: 10, healMin: 264, healMax: 284, coeff: 0.429, kind: "direct", group: false, talent: true, specs: ["paladin_holy"], reliability: "已交叉核對", note: "CD 10s；永恆治療之光也乘震擊" }),
+  r({ id: "hs", name: "神聖震擊", rank: 2, learnLevel: 40, mana: 225, cast: 0, cd: 10, healMin: 360, healMax: 388, coeff: 0.429, kind: "direct", group: false, talent: true, specs: ["paladin_holy"], reliability: "已交叉核對" }),
+  r({ id: "hs", name: "神聖震擊", rank: 3, learnLevel: 48, mana: 275, cast: 0, cd: 10, healMin: 532, healMax: 572, coeff: 0.429, kind: "direct", group: false, talent: true, specs: ["paladin_holy"], reliability: "已交叉核對" }),
+  r({ id: "hs", name: "神聖震擊", rank: 4, learnLevel: 56, mana: 325, cast: 0, cd: 10, healMin: 738, healMax: 798, coeff: 0.429, kind: "direct", group: false, talent: true, specs: ["paladin_holy"], reliability: "已交叉核對" }),
+  r({ id: "vigil", name: "聖光戒備→震擊", rank: 1, learnLevel: 40, mana: 584, cast: 1.5, cd: 6, healMin: 315, healMax: 333, coeff: 0.143, kind: "direct", group: true, groupModel: "full_each", maxTargets: 5, talent: true, specs: ["paladin_holy"], healPctApplies: false, reliability: "已交叉核對", note: "戒備 CD 6s；只計小隊治療" }),
+  r({ id: "vigil", name: "聖光戒備→震擊", rank: 2, learnLevel: 50, mana: 800, cast: 1.5, cd: 6, healMin: 473, healMax: 501, coeff: 0.143, kind: "direct", group: true, groupModel: "full_each", maxTargets: 5, talent: true, specs: ["paladin_holy"], healPctApplies: false, reliability: "已交叉核對" }),
+  r({ id: "vigil", name: "聖光戒備→震擊", rank: 3, learnLevel: 60, mana: 1072, cast: 1.5, cd: 6, healMin: 684, healMax: 724, coeff: 0.143, kind: "direct", group: true, groupModel: "full_each", maxTargets: 5, talent: true, specs: ["paladin_holy"], healPctApplies: false, reliability: "已交叉核對", note: "加法力時分母≈3秒" }),
 
   // —— 牧師共用 ——
   r({ id: "lh", name: "次級治療術", rank: 1, learnLevel: 1, mana: 30, cast: 1.5, healMin: 46, healMax: 56, coeff: 0.429, kind: "direct", group: false, talent: false, specs: ["priest_holy", "priest_disc"], reliability: "已交叉核對" }),
@@ -80,10 +81,10 @@ const SPELLS = [
   // 束縛治療：永恆 11/2 已移除，改為聖光束縛天賦（快速治療施放在別人身上時自療 50%，插件的情境加成處理）
 
   // —— 戒律：苦修 ——
-  r({ id: "pen", name: "苦修", rank: 1, learnLevel: 30, mana: 150, cast: 2, cd: 12, healMin: 378, healMax: 378, coeff: 0.57, kind: "channel", group: false, talent: true, specs: ["priest_disc"], duration: 2, reliability: "已交叉核對", note: "3 跳；CD 12" }),
-  r({ id: "pen", name: "苦修", rank: 2, learnLevel: 40, mana: 220, cast: 2, cd: 12, healMin: 600, healMax: 600, coeff: 0.57, kind: "channel", group: false, talent: true, specs: ["priest_disc"], duration: 2, reliability: "已交叉核對" }),
-  r({ id: "pen", name: "苦修", rank: 3, learnLevel: 50, mana: 270, cast: 2, cd: 12, healMin: 804, healMax: 804, coeff: 0.57, kind: "channel", group: false, talent: true, specs: ["priest_disc"], duration: 2, reliability: "已交叉核對" }),
-  r({ id: "pen", name: "苦修", rank: 4, learnLevel: 60, mana: 385, cast: 2, cd: 12, healMin: 1275, healMax: 1275, coeff: 0.57, kind: "channel", group: false, talent: true, specs: ["priest_disc"], duration: 2, reliability: "已交叉核對" }),
+  r({ id: "pen", name: "苦修", rank: 1, learnLevel: 30, mana: 150, cast: 2, cd: 12, healMin: 756, healMax: 756, coeff: 0.57, kind: "channel", group: false, talent: true, specs: ["priest_disc"], duration: 2, reliability: "已交叉核對", note: "3 跳；CD 12" }),
+  r({ id: "pen", name: "苦修", rank: 2, learnLevel: 40, mana: 220, cast: 2, cd: 12, healMin: 1200, healMax: 1200, coeff: 0.57, kind: "channel", group: false, talent: true, specs: ["priest_disc"], duration: 2, reliability: "已交叉核對" }),
+  r({ id: "pen", name: "苦修", rank: 3, learnLevel: 50, mana: 270, cast: 2, cd: 12, healMin: 1608, healMax: 1608, coeff: 0.57, kind: "channel", group: false, talent: true, specs: ["priest_disc"], duration: 2, reliability: "已交叉核對" }),
+  r({ id: "pen", name: "苦修", rank: 4, learnLevel: 60, mana: 385, cast: 2, cd: 12, healMin: 2550, healMax: 2550, coeff: 0.57, kind: "channel", group: false, talent: true, specs: ["priest_disc"], duration: 2, reliability: "已交叉核對" }),
 
   // —— 神聖：愈合禱言／神聖新星 ——
   r({ id: "pom", name: "愈合禱言", rank: 1, learnLevel: 40, mana: 210, cast: 0, cd: 10, healMin: 172, healMax: 172, coeff: 0.429, kind: "direct", group: true, groupModel: "bounce", maxTargets: 5, talent: true, specs: ["priest_holy"], reliability: "已交叉核對", note: "每跳等量；最多5跳；CD 10" }),
@@ -165,16 +166,16 @@ const SPELLS = [
   r({ id: "ch", name: "治療鏈", rank: 1, learnLevel: 40, mana: 260, cast: 2.5, healMin: 233, healMax: 269, coeff: 0.714, kind: "direct", group: true, groupModel: "chain50", maxTargets: 3, talent: false, specs: ["shaman_resto"], reliability: "已交叉核對", note: "第1跳=基礎；總量1+0.5+0.25" }),
   r({ id: "ch", name: "治療鏈", rank: 2, learnLevel: 46, mana: 315, cast: 2.5, healMin: 312, healMax: 358, coeff: 0.714, kind: "direct", group: true, groupModel: "chain50", maxTargets: 3, talent: false, specs: ["shaman_resto"], reliability: "已交叉核對" }),
   r({ id: "ch", name: "治療鏈", rank: 3, learnLevel: 54, mana: 405, cast: 2.5, healMin: 458, healMax: 522, coeff: 0.714, kind: "direct", group: true, groupModel: "chain50", maxTargets: 3, talent: false, specs: ["shaman_resto"], reliability: "已交叉核對" }),
-  r({ id: "ript", name: "激流", rank: 1, learnLevel: 40, mana: 150, cast: 0, cd: 12, healMin: 445, healMax: 445, coeff: 0.5, kind: "hot", group: false, talent: true, specs: ["shaman_resto"], duration: 15, reliability: "已交叉核對", note: "僅HoT；CD 12；無瞬發" }),
-  r({ id: "ript", name: "激流", rank: 2, learnLevel: 50, mana: 180, cast: 0, cd: 12, healMin: 575, healMax: 575, coeff: 0.5, kind: "hot", group: false, talent: true, specs: ["shaman_resto"], duration: 15, reliability: "已交叉核對" }),
-  r({ id: "ript", name: "激流", rank: 3, learnLevel: 60, mana: 230, cast: 0, cd: 12, healMin: 805, healMax: 805, coeff: 0.5, kind: "hot", group: false, talent: true, specs: ["shaman_resto"], duration: 15, reliability: "已交叉核對" }),
+  r({ id: "ript", name: "激流", rank: 1, learnLevel: 40, mana: 150, cast: 0, cd: 8, healMin: 534, healMax: 534, coeff: 1.2, kind: "hot", group: false, talent: true, specs: ["shaman_resto"], duration: 15, reliability: "已交叉核對", note: "立即首跳，之後每 3 秒一跳，持續 15 秒；CD 8" }),
+  r({ id: "ript", name: "激流", rank: 2, learnLevel: 50, mana: 180, cast: 0, cd: 8, healMin: 690, healMax: 690, coeff: 1.2, kind: "hot", group: false, talent: true, specs: ["shaman_resto"], duration: 15, reliability: "已交叉核對" }),
+  r({ id: "ript", name: "激流", rank: 3, learnLevel: 60, mana: 230, cast: 0, cd: 8, healMin: 966, healMax: 966, coeff: 1.2, kind: "hot", group: false, talent: true, specs: ["shaman_resto"], duration: 15, reliability: "已交叉核對" }),
 ];
 
 const SPEC_OPTIONS = [
   {
     value: "paladin_holy",
     label: "神聖聖騎",
-    hint: "治療加成可填治療之光（永恆每點4%，滿點12%），乘聖光術／閃現／神聖震擊。聖光誓約 Oath of Light（神聖第4層，25級）：加成＝60級上限（聖光術400、閃現115、震擊230）×等級÷60，再乘治療加成%；比技能高12級內拿全部，之後每級少5%（實測）。",
+    hint: "治療加成可填治療之光（永恆每點4%，滿點12%），乘聖光術／閃現／神聖震擊。聖光誓約 Oath of Light（神聖第4層，25級）：加成＝60級上限（聖光術600、閃現350、震擊600）×等級÷60，再乘治療加成%；比技能高12級內拿全部，之後每級少5%（實測）。",
   },
   {
     value: "priest_holy",
@@ -194,6 +195,6 @@ const SPEC_OPTIONS = [
   {
     value: "shaman_resto",
     label: "恢復薩滿",
-    hint: "建議淨化常 10%。激流 CD 12、僅週期、不可當連施。",
+    hint: "建議淨化常 10%。激流冷卻 8 秒，施放立即治療一次，之後每 3 秒一次，15 秒共 6 次。",
   },
 ];

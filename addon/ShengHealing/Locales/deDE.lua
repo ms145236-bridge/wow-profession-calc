@@ -60,7 +60,7 @@ HealHPS_Locales.deDE = {
     ["引導；每人總量；長CD"] = "Kanalisiert. Gesamtwert pro Person. Lange Abklingzeit.",
     ["每跳 6.6%，共 7 跳；小隊按 5 人估算，低階遞減待實測"] = "6,6 % pro Tick, 7 Ticks. Modell für 5 Spieler. Abnahme bei niedrigeren Rängen ungeprüft.",
     ["第1跳=基礎；總量1+0.5+0.25"] = "Erster Sprung = Grundwert. Gesamt: 1 + 0,5 + 0,25.",
-    ["僅HoT；CD 12；無瞬發"] = "Nur HoT. 12 Sek. Abklingzeit. Keine direkte Heilung.",
+    ["立即首跳，之後每 3 秒一跳，持續 15 秒；CD 8"] = "Heilt sofort und dann 15 Sek. lang alle 3 Sek. Abklingzeit 8 Sek.",
     -- situational bonuses
     ["聖光誓約"] = "Eid des Lichts", ["誓約目標"] = "Eidziel",
     ["對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。"] =
@@ -70,8 +70,8 @@ HealHPS_Locales.deDE = {
     ["對他人施放快速治療時，自己也回復治療量的 50%。群補固定顯示兩人合計，勾選後單補也計入自療。"] =
       "Blitzheilung auf andere heilt Euch um 50 % mit. Die Gruppenansicht zeigt immer die Summe. Aktivieren, um die Selbstheilung auch bei Einzelheilung mitzuzählen.",
     ["激流加成"] = "Bonus von Springflut", ["目標有激流"] = "Ziel mit Springflut",
-    ["目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。"] =
-      "Kettenheilung auf ein Ziel mit deiner Springflut heilt beim ersten Sprung 25 % mehr. Bei aktivem Bonus nutzt die Tabelle diesen Wert.",
+    ["目標身上有你的激流時，直接對他施放的治療鍊效果 +50%（只算第一跳）。計入：比較表改用這個數值。"] =
+      "Bei Zielen mit deiner Springflut heilt nur der erste Sprung der Kettenheilung 50 % mehr. Bei aktivierter Option berücksichtigt die Tabelle diesen Bonus.",
     ["綻放"] = "Blüte", ["含綻放"] = "Mit Blüte",
     ["回春術、癒合的 HoT 自然結束時，目標再回復你精神 100% 的生命（被驅散只有 50%）。計入：比較表把它算進回春術和癒合（含HoT）。"] =
       "Wenn dein HoT von Verjüngung oder Nachwachsen abläuft, heilt er das Ziel um 100 % deiner Willenskraft (50 % bei Bannung). Bei aktivem Bonus zählt diese Heilung mit.",

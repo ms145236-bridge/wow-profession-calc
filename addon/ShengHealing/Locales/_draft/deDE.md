@@ -57,7 +57,7 @@ HoT 91/21s（客戶端）；直接 0.286、HoT 0.497｜HoT 91 over 21 sec (clien
 引導；每人總量；長CD｜Channeled; total per person; long cooldown｜Kanalisiert. Gesamtwert pro Person. Lange Abklingzeit.
 cast 3s＋CD 6（ForeverChanges）；舊 Wiki 瞬發已否｜3 sec cast + 6 sec cooldown (ForeverChanges); not instant｜3 Sek. Wirkzeit, 6 Sek. Abklingzeit (ForeverChanges). Kein Spontanzauber.
 第1跳=基礎；總量1+0.5+0.25｜First jump = base; total 1 + 0.5 + 0.25｜Erster Sprung = Grundwert. Gesamt: 1 + 0,5 + 0,25.
-僅HoT；CD 12；無瞬發｜HoT only; 12 sec cooldown; no direct heal｜Nur HoT. 12 Sek. Abklingzeit. Keine direkte Heilung.
+立即首跳，之後每 3 秒一跳，持續 15 秒；CD 8｜Heals immediately, then every 3 sec for 15 sec. 8 sec cooldown.｜Heilt sofort und dann 15 Sek. lang alle 3 Sek. Abklingzeit 8 Sek.
 聖光誓約｜Oath of Light｜Eid des Lichts
 誓約目標｜Oath target｜Eidziel
 對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。｜Flat bonus to Holy Light, Flash of Light and Holy Shock on your Oath target. Included: the table uses Oath target values.｜Fester Bonus auf Heiliges Licht, Lichtblitz und Heiliger Schock beim Eidziel. Bei aktivem Bonus nutzt die Tabelle diese Werte.
@@ -66,7 +66,7 @@ cast 3s＋CD 6（ForeverChanges）；舊 Wiki 瞬發已否｜3 sec cast + 6 sec 
 快速治療施放在別人身上時，自己也回復同等治療量的 50%。計入：比較表把自療算進快速治療。｜Flash Heal on someone else also heals you for 50% of the amount. Included: the table adds the self-heal to Flash Heal.｜Blitzheilung auf andere heilt dich zusätzlich um 50 % des Betrags. Bei aktivem Bonus zählt die Selbstheilung mit.
 激流加成｜Riptide bonus｜Bonus von Springflut
 目標有激流｜Target has Riptide｜Ziel mit Springflut
-目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。｜Chain Heal cast on a target with your Riptide heals 25% more (first jump only). Included: the table uses this value.｜Kettenheilung auf ein Ziel mit deiner Springflut heilt beim ersten Sprung 25 % mehr. Bei aktivem Bonus nutzt die Tabelle diesen Wert.
+目標身上有你的激流時，直接對他施放的治療鍊效果 +50%（只算第一跳）。計入：比較表改用這個數值。｜If the target has your Riptide, only the first heal of Chain Heal gains 50%. Enable to include this bonus in the table.｜Bei Zielen mit deiner Springflut heilt nur der erste Sprung der Kettenheilung 50 % mehr. Bei aktivierter Option berücksichtigt die Tabelle diesen Bonus.
 綻放｜Bloom｜Blüte
 含綻放｜With Bloom｜Mit Blüte
 回春術、癒合的 HoT 自然結束時，目標再回復你精神 100% 的生命（被驅散只有 50%）。計入：比較表把它算進回春術和癒合（含HoT）。｜When your Rejuvenation or Regrowth HoT expires, the target heals for 100% of your Spirit (50% if dispelled). Included: the table adds it to Rejuvenation and Regrowth.｜Wenn dein HoT von Verjüngung oder Nachwachsen abläuft, heilt er das Ziel um 100 % deiner Willenskraft (50 % bei Bannung). Bei aktivem Bonus zählt diese Heilung mit.

@@ -60,7 +60,7 @@ HealHPS_Locales.esES = {
     ["引導；每人總量；長CD"] = "Canalizado. Total por persona. Reutilización larga.",
     ["每跳 6.6%，共 7 跳；小隊按 5 人估算，低階遞減待實測"] = "6,6 % por pulso, 7 pulsos. Modelo de 5 jugadores. Reducción de rangos bajos sin verificar.",
     ["第1跳=基礎；總量1+0.5+0.25"] = "Primer salto: valor base. Total: 1 + 0,5 + 0,25.",
-    ["僅HoT；CD 12；無瞬發"] = "Solo sanación periódica. 12 s de reutilización. No tiene sanación directa.",
+    ["立即首跳，之後每 3 秒一跳，持續 15 秒；CD 8"] = "Sana de inmediato y luego cada 3 s durante 15 s. 8 s de reutilización.",
     -- situational bonuses
     ["聖光誓約"] = "Juramento de luz", ["誓約目標"] = "Objetivo del juramento",
     ["對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。"] =
@@ -70,8 +70,8 @@ HealHPS_Locales.esES = {
     ["對他人施放快速治療時，自己也回復治療量的 50%。群補固定顯示兩人合計，勾選後單補也計入自療。"] =
       "Al lanzar Sanación relámpago sobre otra persona, también te sanas un 50 %. Grupo siempre suma ambas sanaciones. Activa esta opción para incluir la autosanación en la vista individual.",
     ["激流加成"] = "Bonificación de Mareas vivas", ["目標有激流"] = "Objetivo con Mareas vivas",
-    ["目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。"] =
-      "Curación en cadena sobre un objetivo con tu Mareas vivas sana un 25 % más en el primer salto. Si se incluye, la tabla usa ese valor.",
+    ["目標身上有你的激流時，直接對他施放的治療鍊效果 +50%（只算第一跳）。計入：比較表改用這個數值。"] =
+      "Si el objetivo tiene tus Mareas vivas, solo el primer salto de Curación en cadena sana un 50 % más. Activa la opción para incluir la bonificación en la tabla.",
     ["綻放"] = "Floración", ["含綻放"] = "Con Floración",
     ["回春術、癒合的 HoT 自然結束時，目標再回復你精神 100% 的生命（被驅散只有 50%）。計入：比較表把它算進回春術和癒合（含HoT）。"] =
       "Cuando termina la sanación periódica de Rejuvenecimiento o Recrecimiento, el objetivo recupera salud igual al 100 % de tu espíritu (50 % si se disipa). Si se incluye, la tabla la suma.",

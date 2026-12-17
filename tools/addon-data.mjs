@@ -57,7 +57,7 @@ for (const s of SPELLS) {
 
 const q = v => JSON.stringify(v); // JSON 字串在 Lua 5.1 也合法（只有 \" \\ 跳脫，中文原樣輸出）
 const val = v => v === undefined || v === null ? 'nil' : typeof v === 'string' ? q(v) : typeof v === 'boolean' ? String(v) : String(v);
-let out = `-- 由 tools/addon-data.mjs 從 healer-data.js 產生，請勿手改。\n-- 資料主源：ForeverChanges 1.60.1.70790（核對 2026-11-06），永恆 DB2 1.60.1.71346 全面複核 2026-12-12（tools/check-healer-db2.mjs）\nHealHPS_Data = { families = {\n`;
+let out = `-- 由 tools/addon-data.mjs 從 healer-data.js 產生，請勿手改。\n-- 資料主源：ForeverChanges 1.60.1.70790（核對 2026-11-06），永恆 DB2 1.60.1.71427 及 2026-12-15 治療熱修（tools/check-healer-db2.mjs）\nHealHPS_Data = { families = {\n`;
 for (const f of fam.values()) {
   const g = GAME[f.key];
   out += `  { key = ${q(f.key)}, label = ${q(f.label)}, class = ${q(f.cls)}, kind = ${q(f.kind)}, group = ${f.group}, ${GROUP_TAB.includes(f.key) ? 'groupTab = true, ' : ''}groupModel = ${q(f.groupModel)}, maxTargets = ${f.maxTargets},\n`;

@@ -258,8 +258,8 @@ local SIT = {
     help = "對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。" },
   PRIEST = { label = "神聖束縛", tip = "對他人施放（含自療）", ids = { 1328569 }, names = { "聖光束縛", "神聖束縛" },
     help = "對他人施放快速治療時，自己也回復治療量的 50%。群補固定顯示兩人合計，勾選後單補也計入自療。" },
-  SHAMAN = { label = "激流加成", tip = "目標有激流",
-    help = "目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。" },
+  SHAMAN = { chainMultiplier = 1.5, label = "激流加成", tip = "目標有激流",
+    help = "目標身上有你的激流時，直接對他施放的治療鍊效果 +50%（只算第一跳）。計入：比較表改用這個數值。" },
   DRUID = { label = "綻放", tip = "含綻放", ids = { 1328621 }, names = { "綻放", "盛放", "花開" },
     help = "回春術、癒合的 HoT 自然結束時，目標再回復你精神 100% 的生命（被驅散只有 50%）。計入：比較表把它算進回春術和癒合（含HoT）。" },
 }
@@ -286,7 +286,7 @@ local function parseOath(desc)
   return found > 0 and out or nil
 end
 
-local function scanTalents(class)
+local function scanTalents(class, level)
   local res = { heal = 0, absorb = 0, found = {}, source = L["讀不到"] }
   local defs = TALENTS[class] or {}
   for _, def in ipairs(defs) do def.set = def.set or nameSet(def.ids, def.names) end
@@ -333,7 +333,13 @@ local function scanTalents(class)
   if class == "PALADIN" and oathRank > 0 then
     local desc = API.Desc(oathSid) or API.Desc(OATH.ids[1])
     res.oathDesc = desc
-    res.oath = parseOath(desc) or { unknown = true }
+    local oath = parseOath(desc)
+    -- 永恆 12/15：只校正與舊版三項數值完全吻合的快取，後續改動以當前說明為準。
+    if oath and level and level > 0 and oath.hl == level * 10
+      and oath.fol == math.floor(175 * level / 60) and oath.hs == math.floor(345 * level / 60) then
+      oath.fol, oath.hs = math.floor(350 * level / 60), level * 10
+    end
+    res.oath = oath or { unknown = true }
   end
   return res
 end
@@ -461,6 +467,7 @@ local function readRank(st, r, id, ctx)
     local costs = API.PowerCost(id)
     if costs then for _, c in ipairs(costs) do if c.cost and c.cost > 0 then mana = c.cost; break end end end
   end
+  if f.key == "vigil" and d and mana and mana * 4 == d.mana * 5 then mana = nil end -- 熱修前的基礎耗魔
   if mana then row.mana = mana; src.mana = "遊戲" elseif d then row.mana = d.mana; src.mana = "資料" else return nil end
   -- 施法時間（遊戲值已含天賦與急速；引導技能遊戲回傳 0，用資料）
   local castMs = id and select(2, API.SpellInfo(id))
@@ -469,6 +476,7 @@ local function readRank(st, r, id, ctx)
   if f.kind == "channel" then row.dur = row.dur or row.cast end
   -- 冷卻（真言術：盾的冷卻欄代表同目標虛弱靈魂，用資料）
   local cdMs = API.BaseCooldown(id)
+  if f.key == "ript" and cdMs == 12000 and d and d.cd == 8 then cdMs = nil end
   if f.kind ~= "absorb" and cdMs and (cdMs > 0 or not d) then row.cd = cdMs / 1000; src.cd = "遊戲" else row.cd = d and d.cd or 0; src.cd = "資料" end
   -- 係數（只能用資料；沒有這階的資料就用同技能最高階的係數）
   if d then row.coeff = d.coeff; row.rel = d.rel
@@ -484,6 +492,15 @@ local function readRank(st, r, id, ctx)
   if id and not desc then scan.missingDesc = true end
   local gmin, gmax, ghot = parseDesc(f.parse, desc)
   local gdur = desc and tonumber(desc:match(GAME.dur))
+  -- 熱修只改基礎治療。舊快取可能是裸值，也可能含裝備及天賦，兩端都符合才改用表格。
+  if f.key == "hs" and d and gmin and gmax then
+    local bonus, mult = ctx.bonus * row.coeff * down, 1 + ctx.healPct
+    local function oldRange(add, scale)
+      return math.abs(gmin - (d.min / 2 + add) * scale) <= 1
+        and math.abs(gmax - (d.max / 2 + add) * scale) <= 1
+    end
+    if oldRange(0, 1) or oldRange(bonus, 1) or oldRange(bonus, mult) then gmin, gmax = nil, nil end
+  end
   if gmin and gmax then
     -- 若說明已經把治療效果加進去，扣回來
     if d and ctx.bonus > 0 and not ctx.descIncl then
@@ -530,7 +547,7 @@ local function compute(forAnalysis)
   ctx.regenIdle, ctx.regenActive = num(okR and idle, old.regenIdle), num(okR and active, old.regenActive)
   ctx.maxMana = num(UnitPowerMax and UnitPowerMax("player", 0), old.maxMana)
   ctx.ripKnown = scan.families.ript and scan.families.ript.maxRank > 0 or false
-  local tal = scanTalents(class)
+  local tal = scanTalents(class, ctx.level)
   ctx.healPct = (db.pct or tal.heal) / 100
   ctx.absorbPct = (db.absorb or tal.absorb) / 100
   ctx.talents = tal
@@ -582,7 +599,7 @@ local function compute(forAnalysis)
         elseif ctx.class == "PRIEST" and ctx.talents.sitLearned and f.key == "fh" then
           sitAdd = per * 0.5 -- 神聖束縛：快速治療施放在別人身上時自己回復 50%
         elseif ctx.class == "SHAMAN" and ctx.ripKnown and f.key == "ch" then
-          sitAdd = per * 0.25 -- 激流：對有激流的目標直接施放治療鍊 +25%（只算第一跳）
+          sitAdd = per * (SIT.SHAMAN.chainMultiplier - 1) -- 激流：對有激流的目標直接施放治療鍊 +50%（只算第一跳）
         elseif ctx.class == "DRUID" and ctx.talents.sitLearned and (f.key == "rejuv" or f.key == "rgh") then
           sitAdd = ctx.spirit -- 綻放：HoT 自然結束時回復精神的 100%
         end
@@ -592,7 +609,7 @@ local function compute(forAnalysis)
         row.perHeal = per
         local occupy = f.kind == "channel" and math.max(row.cast, row.dur or 0, f.gcd) or math.max(row.cast, f.gcd)
         -- 單體 HoT（含癒合這種直接＋HoT）在群補模式：持續時間內能輪流施放給幾個人（每次占用施法時間／公共冷卻，有冷卻就受冷卻限制），
-        -- 最多到群補人數；鋪不到 2 人的（例如激流：冷卻 12 秒、持續 15 秒）不算群補
+        -- 最多到群補人數；鋪不到 2 人的（例如激流：冷卻 8 秒、持續 15 秒）不算群補
         -- 冷卻技能（有冷卻、不是吸收盾）另列一頁，照施放時的 HPS 算
         local isCd = row.cd > 0 and f.kind ~= "absorb" and not f.groupTab -- 聖光戒備雖有冷卻，列在群補
         row.isCd = isCd or nil
@@ -771,6 +788,14 @@ local function anaEnv()
   return { regenI = regenI, regenA = regenA, maxMana = maxMana, critMul = 1 + crit * 0.5 }
 end
 
+-- 激流在施放的同一個模擬步驟先跳一次，再照原週期跳到第 15 秒。
+-- 兩種模擬都先完成施法再處理該步的週期治療，故首跳延遲為 0。
+local function hotSchedule(key, duration, tick)
+  local immediate = key == "ript"
+  local every = math.min(tick, duration)
+  return math.max(1, math.floor(duration / tick)) + (immediate and 1 or 0), every, immediate and 0 or every
+end
+
 local function analyze()
   local env, err = anaEnv()
   if not env then return { err = err } end
@@ -789,9 +814,10 @@ local function analyze()
     local direct = pureHot and 0 or (r.hotPart and r.directPart or r.perHeal)
     local hot = pureHot and r.perHeal or (r.hotPart or 0)
     local dur = math.max(1, math.floor((r.dur or 0) / DT + 0.5))
-    local n = hot > 0 and math.max(1, math.floor(dur / TICK)) or 0
+    local n, every, first = hotSchedule(r.f.key, dur, TICK)
+    if hot <= 0 then n = 0 end
     return { r = r, key = r.f.key, mana = r.mana, cast = cast, busy = math.max(cast, math.floor(r.f.gcd / DT + 0.5)),
-      cd = math.floor((r.cd or 0) / DT + 0.5), direct = direct, hot = hot, n = n, every = math.min(TICK, dur), pureHot = pureHot,
+      cd = math.floor((r.cd or 0) / DT + 0.5), direct = direct, hot = hot, n = n, every = every, first = first, pureHot = pureHot,
       -- 平常／預先放：直接治療看施法期間，爆擊也不溢補；純 HoT 看整段持續時間的期望總量
       need = pureHot and hot * critMul or direct * 1.5, win = pureHot and cast + dur or cast,
       -- 保持 HoT：缺的血＋持續時間內會挨的打 ≥ 這發的期望總量才補上
@@ -873,7 +899,7 @@ local function analyze()
         mana, last = mana - casting.mana, s
         heal(casting.direct * critMul)
         if casting.n > 0 then
-          hots[casting.key] = { sp = casting, per = casting.hot / casting.n * critMul, left = casting.n, every = casting.every, next = s + casting.every }
+          hots[casting.key] = { sp = casting, per = casting.hot / casting.n * critMul, left = casting.n, every = casting.every, next = s + casting.first }
         end
         casting = nil
       end
@@ -993,7 +1019,6 @@ local GA = {
   WG_MIN = 3,            -- 野性痊癒：同一小隊至少 3 人缺到整段的量才放
   POM_N = 5,             -- 癒合禱言最多 5 次治療：持有者挨打（或受直接治療）時補他一次，再跳給缺血最多的其他人（假設距離都夠；30 秒期限不計；持有者倒下就消失）
   CH = { 1, 0.5, 0.25 }, -- 治療鍊三個目標 100%／50%／25%，跳給缺血最多的其他人（可跨小隊、不跳滿血）
-  RIPT_CH = 1.25,        -- 第一目標身上有自己的激流：治療鍊第一跳 +25%（只加第一跳、不消耗激流）
   TQ_N = 5, TQ_EVERY = 20, -- 寧靜：引導 10 秒鎖住施法，每 2 秒一跳共 5 跳，只補自己小隊
   TQ_LOW = 0.4,          -- 寧靜只救命用：自己小隊 ≥3 人低於 40% 才放（單補來不及補 3 個人）
   VIGIL_MIN = 3,         -- 聖光戒備：同一小隊至少 3 人缺到門檻才標記
@@ -1066,7 +1091,7 @@ local function analyzeGroup()
       H = r.perHeal - (r.withOath and r.oathAdd or 0) } -- H＝每人一般治療量（不含爆擊；情境加成不計）
     if kind == "hot" then
       local d = math.max(1, st(r.dur or 0))
-      sp.n, sp.every = math.max(1, math.floor(d / TICK)), math.min(TICK, d)
+      sp.n, sp.every, sp.first = hotSchedule(r.key, d, TICK)
       sp.full, sp.win = sp.H * critMul, cast + d
     elseif kind == "wg" then
       sp.weights = GA.wildGrowthWeights(r.rank, sp.H, r.bonusPart or 0)
@@ -1188,12 +1213,12 @@ local function analyzeGroup()
       end
       return b
     end
-    -- 治療鍊第一目標：缺 ≥ H（有激流的目標缺 ≥ 1.25H 優先），還要另一人缺 ≥ 0.5H
+    -- 治療鍊第一目標：缺 ≥ H（有激流的目標缺 ≥ 1.5H 優先），還要另一人缺 ≥ 0.5H
     local function chFirst()
       local H, t1, bv = G.H, 0, -1e18
       if HT and HT.key == "ript" then
         for i = 1, N do
-          if alive[i] and hN[i] > 0 then local v = eff(i, G.cast); if v >= H * GA.RIPT_CH and v > bv then t1, bv = i, v end end
+          if alive[i] and hN[i] > 0 then local v = eff(i, G.cast); if v >= H * SIT.SHAMAN.chainMultiplier and v > bv then t1, bv = i, v end end
         end
       end
       if t1 == 0 then
@@ -1332,7 +1357,7 @@ local function analyzeGroup()
       elseif k == "ch" then
         local t1 = alive[tgt] and tgt or most(0, 0, false)
         if t1 > 0 then
-          healD(t1, sp.H * ((HT and HT.key == "ript" and hN[t1] > 0) and GA.RIPT_CH or 1) * critMul)
+          healD(t1, sp.H * ((HT and HT.key == "ript" and hN[t1] > 0) and SIT.SHAMAN.chainMultiplier or 1) * critMul)
           local t2 = most(t1, 0, false)
           if t2 > 0 then
             healD(t2, sp.H * GA.CH[2] * critMul)
@@ -1347,7 +1372,7 @@ local function analyzeGroup()
         for i = (q - 1) * 5 + 1, math.min(N, q * 5) do if alive[i] then healD(i, G.H * critMul) end end
         mark = 0
       elseif k == "hot" then
-        if alive[tgt] then hN[tgt], hNext[tgt], hPer[tgt] = sp.n, s + sp.every, sp.H / sp.n * critMul end
+        if alive[tgt] then hN[tgt], hNext[tgt], hPer[tgt] = sp.n, s + sp.first, sp.H / sp.n * critMul end
       elseif k == "wg" then
         local c = 0
         for i = (tgt - 1) * 5 + 1, math.min(N, tgt * 5) do if alive[i] then c = c + 1 end end

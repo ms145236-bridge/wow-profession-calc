@@ -60,7 +60,7 @@ HealHPS_Locales.ptBR = {
     ["引導；每人總量；長CD"] = "Canalizado. Total por pessoa. Recarga longa.",
     ["每跳 6.6%，共 7 跳；小隊按 5 人估算，低階遞減待實測"] = "6,6% por pulso, 7 pulsos. Modelo de 5 jogadores. Decaimento de graus baixos não verificado.",
     ["第1跳=基礎；總量1+0.5+0.25"] = "Primeiro salto: valor base. Total: 1 + 0,5 + 0,25.",
-    ["僅HoT；CD 12；無瞬發"] = "Apenas cura periódica. Recarga de 12 s. Sem cura direta.",
+    ["立即首跳，之後每 3 秒一跳，持續 15 秒；CD 8"] = "Cura imediatamente e depois a cada 3 s por 15 s. Recarga de 8 s.",
     -- situational bonuses
     ["聖光誓約"] = "Juramento de Luz", ["誓約目標"] = "Alvo do juramento",
     ["對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。"] =
@@ -70,8 +70,8 @@ HealHPS_Locales.ptBR = {
     ["對他人施放快速治療時，自己也回復治療量的 50%。群補固定顯示兩人合計，勾選後單補也計入自療。"] =
       "Ao lançar Cura Célere em outra pessoa, você também recebe 50% da cura. A aba de grupo sempre soma as duas curas. Marque para incluir a autocura também na aba individual.",
     ["激流加成"] = "Bônus de Contracorrente", ["目標有激流"] = "Alvo com Contracorrente",
-    ["目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。"] =
-      "Cura Encadeada em um alvo com sua Contracorrente cura 25% a mais no primeiro salto. Se ativo, o comparativo usa esse valor.",
+    ["目標身上有你的激流時，直接對他施放的治療鍊效果 +50%（只算第一跳）。計入：比較表改用這個數值。"] =
+      "Se o alvo tiver sua Contracorrente, só o primeiro salto de Cura Encadeada cura 50% a mais. Ative para incluir esse bônus na tabela.",
     ["綻放"] = "Florir", ["含綻放"] = "Com Florir",
     ["回春術、癒合的 HoT 自然結束時，目標再回復你精神 100% 的生命（被驅散只有 50%）。計入：比較表把它算進回春術和癒合（含HoT）。"] =
       "Ao expirar a cura periódica de Rejuvenescer ou Recrescimento, o alvo recebe cura igual a 100% do seu Espírito (50% se dissipada). Se ativa, o comparativo inclui essa cura.",

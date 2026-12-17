@@ -65,7 +65,7 @@ HealHPS_Locales.enUS = {
     ["引導；每人總量；長CD"] = "Channeled; total per person; long cooldown",
     ["每跳 6.6%，共 7 跳；小隊按 5 人估算，低階遞減待實測"] = "6.6% per tick, 7 ticks. Models 5 players. Lower-rank decay unverified.",
     ["第1跳=基礎；總量1+0.5+0.25"] = "First jump = base; total 1 + 0.5 + 0.25",
-    ["僅HoT；CD 12；無瞬發"] = "HoT only; 12 sec cooldown; no direct heal",
+    ["立即首跳，之後每 3 秒一跳，持續 15 秒；CD 8"] = "Heals immediately, then every 3 sec for 15 sec. 8 sec cooldown.",
     -- situational bonuses
     ["聖光誓約"] = "Oath of Light", ["誓約目標"] = "Oath target",
     ["對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。"] =
@@ -75,8 +75,8 @@ HealHPS_Locales.enUS = {
     ["對他人施放快速治療時，自己也回復治療量的 50%。群補固定顯示兩人合計，勾選後單補也計入自療。"] =
       "Flash Heal on another target also heals you for 50%. Group always shows both heals together. Check to include self-healing on Single as well.",
     ["激流加成"] = "Riptide bonus", ["目標有激流"] = "Target has Riptide",
-    ["目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。"] =
-      "Chain Heal cast on a target with your Riptide heals 25% more (first jump only). Included: the table uses this value.",
+    ["目標身上有你的激流時，直接對他施放的治療鍊效果 +50%（只算第一跳）。計入：比較表改用這個數值。"] =
+      "If the target has your Riptide, only the first heal of Chain Heal gains 50%. Enable to include this bonus in the table.",
     ["綻放"] = "Bloom", ["含綻放"] = "With Bloom",
     ["回春術、癒合的 HoT 自然結束時，目標再回復你精神 100% 的生命（被驅散只有 50%）。計入：比較表把它算進回春術和癒合（含HoT）。"] =
       "When your Rejuvenation or Regrowth HoT expires, the target heals for 100% of your Spirit (50% if dispelled). Included: the table adds it to Rejuvenation and Regrowth.",

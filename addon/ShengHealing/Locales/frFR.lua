@@ -60,7 +60,7 @@ HealHPS_Locales.frFR = {
     ["引導；每人總量；長CD"] = "Canalisé. Total par personne. Recharge longue.",
     ["每跳 6.6%，共 7 跳；小隊按 5 人估算，低階遞減待實測"] = "6,6 % par effet, 7 effets. Modèle à 5 joueurs. Décroissance des rangs inférieurs à vérifier.",
     ["第1跳=基礎；總量1+0.5+0.25"] = "Premier rebond = valeur de base. Total : 1 + 0,5 + 0,25.",
-    ["僅HoT；CD 12；無瞬發"] = "Soins périodiques uniquement. Recharge de 12 s. Aucun soin direct.",
+    ["立即首跳，之後每 3 秒一跳，持續 15 秒；CD 8"] = "Soigne immédiatement, puis toutes les 3 s pendant 15 s. Recharge de 8 s.",
     -- situational bonuses
     ["聖光誓約"] = "Serment de lumière", ["誓約目標"] = "Cible du serment",
     ["對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。"] =
@@ -70,8 +70,8 @@ HealHPS_Locales.frFR = {
     ["對他人施放快速治療時，自己也回復治療量的 50%。群補固定顯示兩人合計，勾選後單補也計入自療。"] =
       "Soins rapides sur un allié vous soigne aussi à hauteur de 50 %. Le total des deux soins apparaît en groupe. Cochez pour inclure aussi vos soins personnels en monocible.",
     ["激流加成"] = "Bonus de Remous", ["目標有激流"] = "Cible sous Remous",
-    ["目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。"] =
-      "Salve de guérison soigne 25 % de plus au premier rebond si votre Remous est sur la cible. Si activé, le tableau utilise cette valeur.",
+    ["目標身上有你的激流時，直接對他施放的治療鍊效果 +50%（只算第一跳）。計入：比較表改用這個數值。"] =
+      "Si la cible bénéficie de votre Remous, seuls les soins initiaux de Salve de guérison augmentent de 50 %. Activez cette option pour inclure ce bonus dans le tableau.",
     ["綻放"] = "Floraison", ["含綻放"] = "Avec Floraison",
     ["回春術、癒合的 HoT 自然結束時，目標再回復你精神 100% 的生命（被驅散只有 50%）。計入：比較表把它算進回春術和癒合（含HoT）。"] =
       "À l’expiration du soin périodique de Récupération ou de Rétablissement, la cible récupère 100 % de votre Esprit (50 % si dissipé). Si activé, le tableau l’inclut.",

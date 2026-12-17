@@ -57,7 +57,7 @@ HoT 91/21s（客戶端）；直接 0.286、HoT 0.497｜HoT 91 over 21 sec (clien
 引導；每人總量；長CD｜Channeled; total per person; long cooldown｜Потоковое. Сумма на игрока. Долгое восстановление.
 cast 3s＋CD 6（ForeverChanges）；舊 Wiki 瞬發已否｜3 sec cast + 6 sec cooldown (ForeverChanges); not instant｜Применение 3 сек., восстановление 6 сек. (ForeverChanges). Не мгновенно.
 第1跳=基礎；總量1+0.5+0.25｜First jump = base; total 1 + 0.5 + 0.25｜Первый скачок — базовое значение. Всего: 1 + 0,5 + 0,25.
-僅HoT；CD 12；無瞬發｜HoT only; 12 sec cooldown; no direct heal｜Только периодическое исцеление. Восстановление 12 сек. Прямого исцеления нет.
+立即首跳，之後每 3 秒一跳，持續 15 秒；CD 8｜Heals immediately, then every 3 sec for 15 sec. 8 sec cooldown.｜Исцеляет сразу, затем каждые 3 сек. в течение 15 сек. Восстановление 8 сек.
 聖光誓約｜Oath of Light｜Клятва Света
 誓約目標｜Oath target｜Цель клятвы
 對誓約目標施放聖光術、聖光閃現、神聖震擊時的固定加成。計入：比較表改用誓約目標的數值。｜Flat bonus to Holy Light, Flash of Light and Holy Shock on your Oath target. Included: the table uses Oath target values.｜Фиксированная прибавка к «Свет небес», «Вспышка Света» и «Шок небес» на цели клятвы. При включении таблица учитывает её.
@@ -66,7 +66,7 @@ cast 3s＋CD 6（ForeverChanges）；舊 Wiki 瞬發已否｜3 sec cast + 6 sec 
 快速治療施放在別人身上時，自己也回復同等治療量的 50%。計入：比較表把自療算進快速治療。｜Flash Heal on someone else also heals you for 50% of the amount. Included: the table adds the self-heal to Flash Heal.｜«Быстрое исцеление» на другой цели также лечит вас на 50 % от этой суммы. При включении таблица учитывает самоисцеление.
 激流加成｜Riptide bonus｜Бонус «Быстрина»
 目標有激流｜Target has Riptide｜На цели есть «Быстрина»
-目標身上有你的激流時，直接對他施放的治療鍊效果 +25%（只算第一跳）。計入：比較表改用這個數值。｜Chain Heal cast on a target with your Riptide heals 25% more (first jump only). Included: the table uses this value.｜Если применить «Цепное исцеление» к цели с вашим эффектом «Быстрина», первый скачок лечит на 25 % больше. При включении таблица учитывает это значение.
+目標身上有你的激流時，直接對他施放的治療鍊效果 +50%（只算第一跳）。計入：比較表改用這個數值。｜If the target has your Riptide, only the first heal of Chain Heal gains 50%. Enable to include this bonus in the table.｜Если на цели действует ваша «Быстрина», только первый скачок «Цепного исцеления» исцеляет на 50 % больше. Включите эту опцию, чтобы учесть бонус в таблице.
 綻放｜Bloom｜Цветение
 含綻放｜With Bloom｜С эффектом «Цветение»
 回春術、癒合的 HoT 自然結束時，目標再回復你精神 100% 的生命（被驅散只有 50%）。計入：比較表把它算進回春術和癒合（含HoT）。｜When your Rejuvenation or Regrowth HoT expires, the target heals for 100% of your Spirit (50% if dispelled). Included: the table adds it to Rejuvenation and Regrowth.｜Когда периодическое исцеление «Омоложение» или «Восстановление» заканчивается, цель восстанавливает здоровье в размере 100 % вашего духа (50 % при рассеивании). При включении таблица учитывает этот эффект.
