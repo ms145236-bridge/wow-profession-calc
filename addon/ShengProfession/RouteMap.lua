@@ -217,6 +217,9 @@ local function rowTip(self)
   GameTooltip:AddLine(zoneName(r) .. L["　"] .. loc(r, "name"), 1, .82, 0)
   GameTooltip:AddDoubleLine(string.format(L["建議角色 %s 級"], r.level), L["技能 "] .. rangeText(r), 1, 1, 1, 1, 1, 1)
   GameTooltip:AddLine(loc(r, "yields"), .8, .8, .8, true)
+  if r.bonusLotus and GetBuildInfo():match("^1%.60%.") then
+    GameTooltip:AddLine(L["採集上列需求 250 以上的草藥時，有 1–3% 機率額外獲得 1 朵黑蓮花。"], .4, 1, .6, true)
+  end
   GameTooltip:AddLine(L["一圈約 "] .. loc(r, "lap"), .8, .8, .8, true)
   GameTooltip:AddLine(loc(r, "note"), 1, .62, .42, true)
   GameTooltip:Show()

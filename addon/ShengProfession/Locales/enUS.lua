@@ -258,6 +258,7 @@ NS.locales.enUS = {
   ["礦 %d–%d　草 %d–%d"] = "Ore %d–%d  Herb %d–%d",
   ["建議角色 %s 級"] = "Character level %s",
   ["技能 "] = "Skill ",
+  ["採集上列需求 250 以上的草藥時，有 1–3% 機率額外獲得 1 朵黑蓮花。"] = "Listed herbs requiring 250 or higher Herbalism have a 1–3% chance to yield 1 extra Black Lotus.",
   ["一圈約 "] = "Lap: ",
 
   -- 採集追蹤提醒（Tracking.lua）

@@ -1,5 +1,7 @@
 # 部落推薦採集路線
 
+[永恆 12/17 熱修](https://us.forums.blizzard.com/en/wow/t/2403040/1) 後，一般草點每次平均採得的株數提高 100%，稀有及區域、任務專屬資源除外。下表估算的是節點數，路線圈數與升點次數不加倍。兩陣營 H11–H15、D09–D13（聯盟加 A）列出的需求 250 以上草藥均符合額外黑蓮花條件，每次採集有 1–3% 機率多 1 朵。這只描述表內草種，完整名單另含 Demonsage、Marefoil。直接採黑蓮花仍需 300。
+
 適用《魔獸世界：永恆》 **1.60.1.70938**。角色等級是野外通行建議，技能點是插件選線條件。單採涵蓋 1–300；雙採同時比對兩項技能，也列兩項技能相同時的交集。區間含起訖，達到新礦草的門檻才會加入當前可採清單，技能 300 的黑蓮花等視為滿技後產出。兩專業可在 50／125／200 點分別去學下一階，75／150／225 為當前階上限。小地圖同一時間追蹤一類資源；雙採可在山壁段追礦、林地與草坡段切草。[Wowhead 永恆採礦](https://www.wowhead.com/forever/guide/professions/mining/overview-leveling) · [Wowhead 永恆草藥](https://www.wowhead.com/forever/guide/professions/herbalism/overview-leveling) · [WoW-Professions 永恆採礦練級](https://www.wow-professions.com/forever/mining-leveling-guide) · [WoW-Professions 永恆草藥練級](https://www.wow-professions.com/forever/herbalism-leveling-guide) · [尋找草藥](https://www.wowhead.com/forever/spell=2383/find-herbs)
 
 ### 路線、點位與估算口徑

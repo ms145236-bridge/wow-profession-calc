@@ -257,6 +257,7 @@ NS.locales.esMX = {
   ["礦 %d–%d　草 %d–%d"] = "Mineral %d–%d  Hierba %d–%d",
   ["建議角色 %s 級"] = "Nivel del personaje %s",
   ["技能 "] = "Habilidad ",
+  ["採集上列需求 250 以上的草藥時，有 1–3% 機率額外獲得 1 朵黑蓮花。"] = "Las hierbas de la lista que requieren 250 o más de Herboristería tienen un 1–3% de probabilidad de dar 1 Loto negro adicional.",
   ["一圈約 "] = "Vuelta: ",
 
   -- 採集追蹤提醒（Tracking.lua）

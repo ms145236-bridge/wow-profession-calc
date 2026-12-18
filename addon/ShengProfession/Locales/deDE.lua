@@ -257,6 +257,7 @@ NS.locales.deDE = {
   ["礦 %d–%d　草 %d–%d"] = "Erz %d–%d  Kraut %d–%d",
   ["建議角色 %s 級"] = "Charakterstufe %s",
   ["技能 "] = "Fertigkeit ",
+  ["採集上列需求 250 以上的草藥時，有 1–3% 機率額外獲得 1 朵黑蓮花。"] = "Die aufgeführten Kräuter ab Kräuterkunde 250 haben eine Chance von 1–3 % auf einen zusätzlichen Schwarzen Lotus.",
   ["一圈約 "] = "Runde: ",
 
   -- 採集追蹤提醒（Tracking.lua）

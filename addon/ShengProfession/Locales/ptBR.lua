@@ -257,6 +257,7 @@ NS.locales.ptBR = {
   ["礦 %d–%d　草 %d–%d"] = "Minério %d–%d  Planta %d–%d",
   ["建議角色 %s 級"] = "Nível do personagem %s",
   ["技能 "] = "Perícia ",
+  ["採集上列需求 250 以上的草藥時，有 1–3% 機率額外獲得 1 朵黑蓮花。"] = "As ervas listadas que exigem 250 ou mais de Herborismo têm 1–3% de chance de render 1 Lótus Preto extra.",
   ["一圈約 "] = "Volta: ",
 
   -- 採集追蹤提醒（Tracking.lua）
