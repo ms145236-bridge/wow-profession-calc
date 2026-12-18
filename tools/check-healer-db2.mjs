@@ -1,13 +1,13 @@
 // 把 healer-data.js 每一階的基礎量、係數、法力、施法、冷卻、持續時間逐欄比對永恆 DB2。
-// 用法：node tools/check-healer-db2.mjs [build]（預設 1.60.1.71427，資料向 wago.tools 下載）
+// 用法：node tools/check-healer-db2.mjs [build]（預設 1.60.1.71542，資料向 wago.tools 下載）
 // 原始 DB2 與正式熱修分開列，未符合預期的差異以 1 結束；KNOWN 列的是刻意不同的欄位。
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
-const { SPELLS } = new Function(fs.readFileSync(path.join(root, 'healer-data.js'), 'utf8') + ';return { SPELLS };')();
-const build = process.argv[2] || '1.60.1.71427';
+const { SPELLS, OATH_MAX } = new Function(fs.readFileSync(path.join(root, 'healer-data.js'), 'utf8') + ';return { SPELLS, OATH_MAX };')();
+const build = process.argv[2] || '1.60.1.71542';
 
 // 各階施放法術 ID；實際治療在別的法術上時另列 HEAL
 const CAST = {
@@ -28,7 +28,7 @@ const HEAL = { hs: [1311605, 25914, 25913, 25903], vigil: [1310912, 1311591, 131
   pen: [402289, 1240723, 1240724, 1316991] };
 // 懺悟的引導時間與跳數在觸發法術上（2 秒 3 跳）；寧靜是引導，施法欄填引導時間；
 // 盾的冷卻欄填同目標虛弱靈魂 15 秒（6788），原生冷卻 4 秒
-const KNOWN = { pen: ['cast', 'duration'], tranq: ['cast'], pws: ['cd'] };
+const KNOWN = { pen: { cast: [0, 2], duration: [0, 2] }, tranq: { cast: [0, 10] }, pws: { cd: [4, 15] } };
 const HITS = { pen: 3 };
 
 const csv = async t => {
@@ -47,37 +47,58 @@ for (const [id, ranks] of Object.entries(CAST)) ranks.forEach((_, i) => {
   if (!keys.has(id + ':' + (i + 1))) throw new Error('missing ' + id + ':' + (i + 1));
 });
 if (keys.size !== SPELLS.length) throw new Error('duplicate rank');
-// https://us.forums.blizzard.com/en/wow/t/2403040 2026-12-15 正式熱修。
-// 只在逐欄核對過的 71427 使用。未知 build 仍直接對表，不假設新版本需要再乘一次。
-// 回傳「原始 DB2 值、熱修後插件值」。舊資料和熱修資料都必須匹配，其他欄位照常檢查。
-function dec15(s) {
-  if (build !== '1.60.1.71427') return {};
+// https://us.forums.blizzard.com/en/wow/t/2403040 12/11 盾與 12/15 治療熱修。
+// 各欄分別鎖定「指定版本的原始 DB2 值、插件值」，不接受兩版本混用或重套增幅。
+// 未核對過的版本直接比對，不套用下列轉換。
+const legacy = build === '1.60.1.71427';
+const verified = legacy || build === '1.60.1.71542';
+function hotfix(s) {
+  if (!verified) return {};
   const i = s.rank - 1;
+  const pair = (old, current, live = current) => [legacy ? old : current, live];
+  if (s.id === 'pws') {
+    const shield = pair([44, 86, 154, 226, 291, 368, 470, 591, 749, 928][i],
+      [57, 112, 200, 294, 378, 478, 564, 680, 801, 928][i]);
+    return { healMin: shield, healMax: shield };
+  }
   if (s.id === 'hs') {
     const base = [137, 187, 276, 384][i];
     const variance = [0.07547169924, 0.07547169924, 0.07586207241, 0.07894736528][i];
-    // 只翻倍舊版整數端點，保留原法傷係數。第 3 階以 266–286 計算。
+    // 原始浮點範圍加倍。保留插件原來的整數端點口徑，平均治療量同 DB2。
     const bounds = sign => {
       const raw = base * (1 + sign * variance / 2);
-      return [raw, Math.round(raw) * 2];
+      return pair(raw, raw * 2, Math.round(raw) * 2);
     };
     return { healMin: bounds(-1), healMax: bounds(1) };
   }
   if (s.id === 'pen') {
     const total = [126, 200, 268, 425][i] * 3;
-    return { healMin: [total, total * 2], healMax: [total, total * 2] };
+    return { healMin: pair(total, total * 2), healMax: pair(total, total * 2) };
   }
   if (s.id === 'vigil') {
-    const mana = [730, 1000, 1340][i];
-    return { mana: [mana, mana * 0.8] };
+    return { mana: pair([730, 1000, 1340][i], [585, 800, 1070][i]) };
   }
   if (s.id === 'ript') {
     const tick = [89, 115, 161][i];
-    // 15 秒每 3 秒一跳，新增施放當下的一跳。DB2 的週期欄本身不含首跳。
-    const total = [tick * 5, tick * 6];
-    return { healMin: total, healMax: total, cd: [12, 8], coeff: [0.10000000149 * 5, 1.2] };
+    // 兩版的週期欄都是 15 秒內 5 跳。插件另計施放當下的一跳。
+    const total = pair(tick * 5, tick * 5, tick * 6);
+    return { healMin: total, healMax: total, cd: pair(12, 8), coeff: pair(0.10000000149 * 5, 0.20000000298 * 5, 1.2) };
   }
   return {};
+}
+
+if (verified) {
+  // 只核對天賦效果。遊戲提供的是折扣後的法力消耗，不能再扣一次。
+  for (const [id, index, expected] of [['402000', 1, legacy ? -15 : -60], ['1328569', 0, 50]]) {
+    const row = effects.get(id)?.find(e => Number(e.EffectIndex) === index);
+    if (Number(row?.EffectBasePointsF) !== expected) throw new Error(id + ' 天賦效果異常');
+  }
+  const growth = legacy ? [10, 2.916670084, 5.75] : [10, 5.833340168, 10];
+  for (const [i, key] of ['hl', 'fol', 'hs'].entries()) {
+    const e = effects.get('1328548').find(e => Number(e.EffectIndex) === i);
+    if (Number(e.EffectBasePointsF) !== 0 || Number(e.EffectRealPointsPerLevel) !== growth[i]
+        || OATH_MAX[key] !== [600, 350, 600][i]) throw new Error('聖光誓言 1328548 加成異常 ' + key);
+  }
 }
 
 const adjusted = [];
@@ -96,21 +117,20 @@ const diffs = SPELLS.flatMap(s => {
   if (s.duration) want.duration = duration;
   if (s.hotBase) Object.assign(want, { hotBase: Number(aura.EffectBasePointsF) * ticks(aura), hotCoeff: Number(aura.EffectBonusCoefficient) * ticks(aura) });
   const tolerance = { coeff: 0.002, hotCoeff: 0.002, healMin: 1, healMax: 1 };
-  const patch = dec15(s);
+  const patch = hotfix(s);
+  if (verified && s.id === 'ript' && (duration !== 15 || Number(aura.EffectAuraPeriod) !== 3000
+      || Number(effects.get(id).find(e => e.EffectIndex === '2')?.EffectBasePointsF) !== (legacy ? 25 : 50))) {
+    return [`激流 ${id} 持續時間、週期或治療鍊加成異常`];
+  }
   return Object.entries(want).flatMap(([k, v]) => {
     const label = `${s.name} ${s.rank} 階（${id}）${k}：資料 ${s[k]}，DB2 ${+v.toFixed(3)}`;
-    if (patch[k]) {
-      const [old, live] = patch[k];
-      // 先比對 DB2 的確切舊值，已更新的欄位不可再乘。保留係數浮點誤差。
-      const tickCoeff = s.id === 'ript' && k === 'coeff' && Math.abs(v - 0.2 * 5) < 1e-7;
-      const legacy = Math.abs(v - old) < 1e-8 || tickCoeff;
-      const updated = Math.abs(v - live) < 1e-7 || (s.id === 'hs' && Math.abs(v - old * 2) < 1e-8);
-      if (!legacy && !updated) return [`${label}，非已知的熱修前後數值`];
-      if (s[k] !== live) return [`${label}，12/15 熱修應為 ${live}`];
-      if (legacy) adjusted.push(`${label}，12/15 熱修 ${live}`);
-      return [];
-    }
-    if (!Number.isFinite(v) || !Number.isFinite(s[k]) || (!KNOWN[s.id]?.includes(k) && Math.abs(v - s[k]) > (tolerance[k] || 0.001))) return [label];
+    if (!Number.isFinite(v) || !Number.isFinite(s[k])) return [label];
+    const expected = patch[k] || KNOWN[s.id]?.[k];
+    if (expected) {
+      const [raw, live] = expected;
+      if (Math.abs(v - raw) > 1e-8 || s[k] !== live) return [`${label}，預期 DB2 ${raw}、資料 ${live}`];
+      if (patch[k] && (s.id === 'hs' ? legacy : raw !== live)) adjusted.push(label);
+    } else if (Math.abs(v - s[k]) > (tolerance[k] || 0.001)) return [label];
     return [];
   });
 });

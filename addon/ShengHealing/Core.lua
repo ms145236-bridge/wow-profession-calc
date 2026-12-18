@@ -453,6 +453,10 @@ local function foreverDownrank(level, learn)
 end
 local function chainFactor(t) local s, f = 0, 1; for _ = 1, t do s = s + f; f = f * 0.5 end; return s end
 
+-- 只替換 71427 的舊基礎耗魔。71542 各階有取整，無法用新值反推。
+local OLD_VIGIL_MANA = { 730, 1000, 1340 }
+-- 1.15 經典版仍沿用原本的盾值，技能說明可用時一樣優先讀遊戲。
+local ERA_SHIELD = GetBuildInfo and GetBuildInfo():match("^1%.15%.") and {44,86,154,226,291,368,470,591,749,928}
 local function readRank(st, r, id, ctx)
   local f = st.f
   local d = f.ranks[r] or (f.fallback and scan.families[f.fallback] and scan.families[f.fallback].f.ranks[r])
@@ -467,7 +471,7 @@ local function readRank(st, r, id, ctx)
     local costs = API.PowerCost(id)
     if costs then for _, c in ipairs(costs) do if c.cost and c.cost > 0 then mana = c.cost; break end end end
   end
-  if f.key == "vigil" and d and mana and mana * 4 == d.mana * 5 then mana = nil end -- 熱修前的基礎耗魔
+  if f.key == "vigil" and d and mana == OLD_VIGIL_MANA[r] then mana = nil end
   if mana then row.mana = mana; src.mana = "遊戲" elseif d then row.mana = d.mana; src.mana = "資料" else return nil end
   -- 施法時間（遊戲值已含天賦與急速；引導技能遊戲回傳 0，用資料）
   local castMs = id and select(2, API.SpellInfo(id))
@@ -488,6 +492,7 @@ local function readRank(st, r, id, ctx)
   local down = db.downrank and foreverDownrank(ctx.level, row.learn) or 1
   row.down = down
   -- 基礎量
+  local shield = f.key == "pws" and ERA_SHIELD and ERA_SHIELD[r]
   local desc = getDesc(id)
   if id and not desc then scan.missingDesc = true end
   local gmin, gmax, ghot = parseDesc(f.parse, desc)
@@ -504,7 +509,7 @@ local function readRank(st, r, id, ctx)
   if gmin and gmax then
     -- 若說明已經把治療效果加進去，扣回來
     if d and ctx.bonus > 0 and not ctx.descIncl then
-      local dataAvg, gAvg = (d.min + d.max) / 2, (gmin + gmax) / 2
+      local dataAvg, gAvg = shield or (d.min + d.max) / 2, (gmin + gmax) / 2
       local add = ctx.bonus * row.coeff * down
       local exp = dataAvg + add
       if math.abs(gAvg - exp) < math.abs(gAvg - dataAvg) and math.abs(gAvg - exp) / exp < 0.03 then
@@ -512,7 +517,7 @@ local function readRank(st, r, id, ctx)
       end
     end
     row.min, row.max = gmin, gmax; src.base = "遊戲"
-  elseif d then row.min, row.max = d.min, d.max; src.base = "資料"
+  elseif d then row.min, row.max = shield or d.min, shield or d.max; src.base = "資料"
   else return nil end
   if f.parse == "regrowth" then
     if ghot then row.hotBase = ghot; src.hot = "遊戲" elseif d and d.hotBase then row.hotBase = d.hotBase; src.hot = "資料" else return nil end

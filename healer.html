@@ -132,8 +132,8 @@ code{background:#0b0a08;border:1px solid var(--line);border-radius:4px;padding:1
 
   <h2>來源與注意事項</h2>
   <div class="fine">
-    <p>數值已比對永恆 DB2 1.60.1.71427 及<a href="https://news.blizzard.com/en-us/article/24315281/wow-forever-hotfixes-december-15-2026">12 月 15 日治療熱修</a>，核對日期為 2026-12-17。不混用經典版與現行版資料。「可靠」欄：<span class="tag ok">已交叉核對</span>。</p>
-    <p><b>聖光誓約</b>（Oath of Light）對誓約目標的固定加成，依 12 月 15 日熱修與原本的等級換算估算。60 級上限（聖光術 600、聖光閃現 350、神聖震擊 600）× 你的等級 ÷ 60，小數捨去，33 級估計 330／192／330。再乘上治療之光等治療加成 %（不受裝備影響）；比例 ＝ 1 −（你的等級 − 技能學會等級 − 12）× 5%：比技能高 12 級以內拿全部，之後每多 1 級少 5%，高 32 級以後就沒有（33、34 級實測）。愈合的直接治療係數 0.286、完整 HoT 係數 0.497 分開計算。</p>
+    <p>數值已比對永恆 DB2 1.60.1.71542 及<a href="https://us.forums.blizzard.com/en/wow/t/2403040">12 月 11、15 日治療熱修</a>，核對日期為 2026-12-18。不混用經典版與現行版資料。「可靠」欄：<span class="tag ok">已交叉核對</span>。</p>
+    <p><b>聖光誓約</b>（Oath of Light）對誓約目標的固定加成，依永恆 DB2 1.60.1.71542 的每級成長估算。60 級上限（聖光術 600、聖光閃現 350、神聖震擊 600）× 你的等級 ÷ 60，小數捨去，33 級估計 330／192／330。再乘上治療之光等治療加成 %（不受裝備影響）；比例 ＝ 1 −（你的等級 − 技能學會等級 − 12）× 5%：比技能高 12 級以內拿全部，之後每多 1 級少 5%，高 32 級以後就沒有（33、34 級實測）。愈合的直接治療係數 0.286、完整 HoT 係數 0.497 分開計算。</p>
     <p>資料改在 <code>healer-data.js</code>，計算邏輯在本頁。
       <a href="https://foreverchanges.pro/zh-cn/downrank-calculator" target="_blank" rel="noopener">ForeverChanges 降級計算器</a> ·
       <a href="https://foreverchanges.pro/class/priest" target="_blank" rel="noopener">ForeverChanges 牧師變更</a></p>
@@ -151,7 +151,6 @@ const SPEC_DEF = { level: '60', heal: '300', healPct: '0', absorbPct: '0', manaR
   oath: false, vigilShock: true };
 // 聖光誓約（遊戲內實測，33 級聖騎）：加成＝60 級上限 × 等級 ÷ 60（小數捨去）；再乘治療加成 %；
 // 比例＝1 −（角色等級 − 學會等級 − 12）× 5%：比技能高 12 級內拿全部，之後每級少 5%（33、34 級實測）
-const OATH_MAX = { hl: 600, fol: 350, hs: 600 };
 const oathAt = (key, level) => Math.floor(OATH_MAX[key] * level / 60);
 const oathRatio = (learnLevel, level) => Math.max(0, Math.min(1, 1 - (level - learnLevel - 12) * 0.05));
 const VIEW_DEF = { spec: 'paladin_holy', mode: 'single', groupMetric: 'total', sortKey: 'hps', rateMode: 'cast', targets: '5',
@@ -214,7 +213,7 @@ function compute() {
 
     let manaEff = s.mana * (1 - manaReduce);
     let occupy = castOccupy(s, castReduce);
-    // 聖光守望要接一發神聖震擊才有治療：法力加上震擊，時間多一個 GCD
+    // 聖光戒備要接一發神聖震擊才有治療：法力加上震擊，時間多一個 GCD
     if (s.id === 'vigil' && p.vigilShock) {
       const hs = SPELLS.filter(x => x.id === 'hs' && level >= x.learnLevel).sort((a, b) => b.rank - a.rank)[0];
       if (hs) manaEff += hs.mana * (1 - manaReduce);
@@ -280,7 +279,7 @@ function renderControls() {
     + toggle('v', 'onlyAvail', '只顯示目前等級學得到的技能') + toggle('v', 'includeTalent', '含天賦技能')
     + toggle('v', 'includeHot', '含 HoT／引導') + (isPriest ? toggle('v', 'includeAbsorb', '含吸收（真言術：盾）') : '')
     + toggle('v', 'includeCd', '含冷卻技能（群補或「冷卻上限」會自動打開）')
-    + (spec === 'paladin_holy' ? toggle('p', 'vigilShock', '聖光守望：法力加上一發神聖震擊，時間多 1.5 秒') : '');
+    + (spec === 'paladin_holy' ? toggle('p', 'vigilShock', '聖光戒備：法力加上一發神聖震擊，時間多 1.5 秒') : '');
 }
 
 function renderTable() {

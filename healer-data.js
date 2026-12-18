@@ -1,7 +1,9 @@
 // 治療職技能資料（由 forever-healer-hps-calculator.tsx 移植）。要修正數值就改這個檔案。
-// 永恆 2026-12-15 熱修：見 tools/check-healer-db2.mjs。激流總量含第 0 秒和 5 次週期治療，每跳係數 0.2。
+// 永恆 DB2 1.60.1.71542 與 2026-12-11、12-15 熱修：見 tools/check-healer-db2.mjs。激流總量含第 0 秒和 5 次週期治療，每跳係數 0.2。
 // 欄位：learnLevel 學習等級、mana 法力、cast 施法秒、gcd、cd 冷卻秒、healMin/healMax 基礎量、coeff 治療係數、
 // kind direct|hot|absorb|channel、group 群補、groupModel full_each|chain50|bounce、maxTargets、duration 持續秒、hotBase（愈合HoT）
+// 聖光誓言 #1328548 在 60 級的上限，依 SpellEffect 各項的每級成長計算。
+const OATH_MAX = { hl: 600, fol: 350, hs: 600 };
 function r(p) {
   return Object.assign({ gcd: 1.5, cd: 0, groupModel: p.group ? "full_each" : "none", maxTargets: p.group ? 5 : 1,
     healPctApplies: p.kind !== "absorb", absorbPctApplies: p.kind === "absorb" }, p);
@@ -28,9 +30,9 @@ const SPELLS = [
   r({ id: "hs", name: "神聖震擊", rank: 2, learnLevel: 40, mana: 225, cast: 0, cd: 10, healMin: 360, healMax: 388, coeff: 0.429, kind: "direct", group: false, talent: true, specs: ["paladin_holy"], reliability: "已交叉核對" }),
   r({ id: "hs", name: "神聖震擊", rank: 3, learnLevel: 48, mana: 275, cast: 0, cd: 10, healMin: 532, healMax: 572, coeff: 0.429, kind: "direct", group: false, talent: true, specs: ["paladin_holy"], reliability: "已交叉核對" }),
   r({ id: "hs", name: "神聖震擊", rank: 4, learnLevel: 56, mana: 325, cast: 0, cd: 10, healMin: 738, healMax: 798, coeff: 0.429, kind: "direct", group: false, talent: true, specs: ["paladin_holy"], reliability: "已交叉核對" }),
-  r({ id: "vigil", name: "聖光戒備→震擊", rank: 1, learnLevel: 40, mana: 584, cast: 1.5, cd: 6, healMin: 315, healMax: 333, coeff: 0.143, kind: "direct", group: true, groupModel: "full_each", maxTargets: 5, talent: true, specs: ["paladin_holy"], healPctApplies: false, reliability: "已交叉核對", note: "戒備 CD 6s；只計小隊治療" }),
+  r({ id: "vigil", name: "聖光戒備→震擊", rank: 1, learnLevel: 40, mana: 585, cast: 1.5, cd: 6, healMin: 315, healMax: 333, coeff: 0.143, kind: "direct", group: true, groupModel: "full_each", maxTargets: 5, talent: true, specs: ["paladin_holy"], healPctApplies: false, reliability: "已交叉核對", note: "戒備 CD 6s；只計小隊治療" }),
   r({ id: "vigil", name: "聖光戒備→震擊", rank: 2, learnLevel: 50, mana: 800, cast: 1.5, cd: 6, healMin: 473, healMax: 501, coeff: 0.143, kind: "direct", group: true, groupModel: "full_each", maxTargets: 5, talent: true, specs: ["paladin_holy"], healPctApplies: false, reliability: "已交叉核對" }),
-  r({ id: "vigil", name: "聖光戒備→震擊", rank: 3, learnLevel: 60, mana: 1072, cast: 1.5, cd: 6, healMin: 684, healMax: 724, coeff: 0.143, kind: "direct", group: true, groupModel: "full_each", maxTargets: 5, talent: true, specs: ["paladin_holy"], healPctApplies: false, reliability: "已交叉核對", note: "加法力時分母≈3秒" }),
+  r({ id: "vigil", name: "聖光戒備→震擊", rank: 3, learnLevel: 60, mana: 1070, cast: 1.5, cd: 6, healMin: 684, healMax: 724, coeff: 0.143, kind: "direct", group: true, groupModel: "full_each", maxTargets: 5, talent: true, specs: ["paladin_holy"], healPctApplies: false, reliability: "已交叉核對", note: "加法力時分母≈3秒" }),
 
   // —— 牧師共用 ——
   r({ id: "lh", name: "次級治療術", rank: 1, learnLevel: 1, mana: 30, cast: 1.5, healMin: 46, healMax: 56, coeff: 0.429, kind: "direct", group: false, talent: false, specs: ["priest_holy", "priest_disc"], reliability: "已交叉核對" }),
@@ -62,15 +64,15 @@ const SPELLS = [
   r({ id: "renew", name: "恢復", rank: 8, learnLevel: 50, mana: 305, cast: 0, healMin: 510, healMax: 510, coeff: 1.0, kind: "hot", group: false, talent: false, specs: ["priest_holy", "priest_disc"], duration: 15, reliability: "已交叉核對" }),
   r({ id: "renew", name: "恢復", rank: 9, learnLevel: 56, mana: 365, cast: 0, healMin: 670, healMax: 670, coeff: 1.0, kind: "hot", group: false, talent: false, specs: ["priest_holy", "priest_disc"], duration: 15, reliability: "已交叉核對" }),
   r({ id: "renew", name: "恢復", rank: 10, learnLevel: 60, mana: 410, cast: 0, healMin: 830, healMax: 830, coeff: 1.0, kind: "hot", group: false, talent: false, specs: ["priest_holy", "priest_disc"], duration: 15, reliability: "已交叉核對" }),
-  r({ id: "pws", name: "真言術：盾", rank: 1, learnLevel: 6, mana: 45, cast: 0, cd: 15, healMin: 44, healMax: 44, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對", note: "吸收；原生CD4；同目標虛弱靈魂15s" }),
-  r({ id: "pws", name: "真言術：盾", rank: 2, learnLevel: 12, mana: 80, cast: 0, cd: 15, healMin: 86, healMax: 86, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
-  r({ id: "pws", name: "真言術：盾", rank: 3, learnLevel: 18, mana: 130, cast: 0, cd: 15, healMin: 154, healMax: 154, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
-  r({ id: "pws", name: "真言術：盾", rank: 4, learnLevel: 24, mana: 175, cast: 0, cd: 15, healMin: 226, healMax: 226, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
-  r({ id: "pws", name: "真言術：盾", rank: 5, learnLevel: 30, mana: 210, cast: 0, cd: 15, healMin: 291, healMax: 291, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
-  r({ id: "pws", name: "真言術：盾", rank: 6, learnLevel: 36, mana: 250, cast: 0, cd: 15, healMin: 368, healMax: 368, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
-  r({ id: "pws", name: "真言術：盾", rank: 7, learnLevel: 42, mana: 300, cast: 0, cd: 15, healMin: 470, healMax: 470, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
-  r({ id: "pws", name: "真言術：盾", rank: 8, learnLevel: 48, mana: 355, cast: 0, cd: 15, healMin: 591, healMax: 591, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
-  r({ id: "pws", name: "真言術：盾", rank: 9, learnLevel: 54, mana: 425, cast: 0, cd: 15, healMin: 749, healMax: 749, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
+  r({ id: "pws", name: "真言術：盾", rank: 1, learnLevel: 6, mana: 45, cast: 0, cd: 15, healMin: 57, healMax: 57, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對", note: "吸收；原生CD4；同目標虛弱靈魂15s" }),
+  r({ id: "pws", name: "真言術：盾", rank: 2, learnLevel: 12, mana: 80, cast: 0, cd: 15, healMin: 112, healMax: 112, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
+  r({ id: "pws", name: "真言術：盾", rank: 3, learnLevel: 18, mana: 130, cast: 0, cd: 15, healMin: 200, healMax: 200, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
+  r({ id: "pws", name: "真言術：盾", rank: 4, learnLevel: 24, mana: 175, cast: 0, cd: 15, healMin: 294, healMax: 294, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
+  r({ id: "pws", name: "真言術：盾", rank: 5, learnLevel: 30, mana: 210, cast: 0, cd: 15, healMin: 378, healMax: 378, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
+  r({ id: "pws", name: "真言術：盾", rank: 6, learnLevel: 36, mana: 250, cast: 0, cd: 15, healMin: 478, healMax: 478, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
+  r({ id: "pws", name: "真言術：盾", rank: 7, learnLevel: 42, mana: 300, cast: 0, cd: 15, healMin: 564, healMax: 564, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
+  r({ id: "pws", name: "真言術：盾", rank: 8, learnLevel: 48, mana: 355, cast: 0, cd: 15, healMin: 680, healMax: 680, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
+  r({ id: "pws", name: "真言術：盾", rank: 9, learnLevel: 54, mana: 425, cast: 0, cd: 15, healMin: 801, healMax: 801, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
   r({ id: "pws", name: "真言術：盾", rank: 10, learnLevel: 60, mana: 500, cast: 0, cd: 15, healMin: 928, healMax: 928, coeff: 0.1, kind: "absorb", group: false, talent: false, specs: ["priest_disc", "priest_holy"], reliability: "已交叉核對" }),
   r({ id: "poh", name: "治療禱言", rank: 1, learnLevel: 30, mana: 410, cast: 3, healMin: 172, healMax: 184, coeff: 0.286, kind: "direct", group: true, groupModel: "full_each", maxTargets: 5, talent: false, specs: ["priest_holy", "priest_disc"], reliability: "已交叉核對", note: "目標及其小隊每人此量" }),
   r({ id: "poh", name: "治療禱言", rank: 2, learnLevel: 40, mana: 560, cast: 3, healMin: 257, healMax: 273, coeff: 0.286, kind: "direct", group: true, groupModel: "full_each", maxTargets: 5, talent: false, specs: ["priest_holy", "priest_disc"], reliability: "已交叉核對" }),

@@ -1,5 +1,5 @@
 -- 由 tools/addon-data.mjs 從 healer-data.js 產生，請勿手改。
--- 資料主源：ForeverChanges 1.60.1.70790（核對 2026-11-06），永恆 DB2 1.60.1.71427 及 2026-12-15 治療熱修（tools/check-healer-db2.mjs）
+-- 資料主源：ForeverChanges 1.60.1.70790（核對 2026-11-06），永恆 DB2 1.60.1.71542 及 2026-12-11、12-15 治療熱修（tools/check-healer-db2.mjs）
 HealHPS_Data = { families = {
   { key = "hl", label = "聖光術", class = "PALADIN", kind = "direct", group = false, groupModel = "none", maxTargets = 1,
     talent = false, healPct = true, absorbPct = false, gcd = 1.5, parse = "range", fallback = nil, note = "",
@@ -39,9 +39,9 @@ HealHPS_Data = { families = {
     talent = true, healPct = false, absorbPct = false, gcd = 1.5, parse = nil, fallback = nil, note = "戒備 CD 6s；只計小隊治療",
     ids = { 1310911 }, names = { "聖光戒備", "聖光守望" },
     ranks = {
-      [1] = { learn = 40, mana = 584, cast = 1.5, cd = 6, min = 315, max = 333, coeff = 0.143, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
+      [1] = { learn = 40, mana = 585, cast = 1.5, cd = 6, min = 315, max = 333, coeff = 0.143, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
       [2] = { learn = 50, mana = 800, cast = 1.5, cd = 6, min = 473, max = 501, coeff = 0.143, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
-      [3] = { learn = 60, mana = 1072, cast = 1.5, cd = 6, min = 684, max = 724, coeff = 0.143, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
+      [3] = { learn = 60, mana = 1070, cast = 1.5, cd = 6, min = 684, max = 724, coeff = 0.143, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
     } },
   { key = "lh", label = "次級治療術", class = "PRIEST", kind = "direct", group = false, groupModel = "none", maxTargets = 1,
     talent = false, healPct = true, absorbPct = false, gcd = 1.5, parse = "range", fallback = nil, note = "",
@@ -101,15 +101,15 @@ HealHPS_Data = { families = {
     talent = false, healPct = false, absorbPct = true, gcd = 1.5, parse = "absorb", fallback = nil, note = "吸收；原生CD4；同目標虛弱靈魂15s",
     ids = { 17 }, names = { "真言術：盾" },
     ranks = {
-      [1] = { learn = 6, mana = 45, cast = 0, cd = 15, min = 44, max = 44, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
-      [2] = { learn = 12, mana = 80, cast = 0, cd = 15, min = 86, max = 86, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
-      [3] = { learn = 18, mana = 130, cast = 0, cd = 15, min = 154, max = 154, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
-      [4] = { learn = 24, mana = 175, cast = 0, cd = 15, min = 226, max = 226, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
-      [5] = { learn = 30, mana = 210, cast = 0, cd = 15, min = 291, max = 291, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
-      [6] = { learn = 36, mana = 250, cast = 0, cd = 15, min = 368, max = 368, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
-      [7] = { learn = 42, mana = 300, cast = 0, cd = 15, min = 470, max = 470, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
-      [8] = { learn = 48, mana = 355, cast = 0, cd = 15, min = 591, max = 591, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
-      [9] = { learn = 54, mana = 425, cast = 0, cd = 15, min = 749, max = 749, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
+      [1] = { learn = 6, mana = 45, cast = 0, cd = 15, min = 57, max = 57, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
+      [2] = { learn = 12, mana = 80, cast = 0, cd = 15, min = 112, max = 112, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
+      [3] = { learn = 18, mana = 130, cast = 0, cd = 15, min = 200, max = 200, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
+      [4] = { learn = 24, mana = 175, cast = 0, cd = 15, min = 294, max = 294, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
+      [5] = { learn = 30, mana = 210, cast = 0, cd = 15, min = 378, max = 378, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
+      [6] = { learn = 36, mana = 250, cast = 0, cd = 15, min = 478, max = 478, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
+      [7] = { learn = 42, mana = 300, cast = 0, cd = 15, min = 564, max = 564, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
+      [8] = { learn = 48, mana = 355, cast = 0, cd = 15, min = 680, max = 680, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
+      [9] = { learn = 54, mana = 425, cast = 0, cd = 15, min = 801, max = 801, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
       [10] = { learn = 60, mana = 500, cast = 0, cd = 15, min = 928, max = 928, coeff = 0.1, dur = nil, hotBase = nil, hotCoeff = nil, rel = "已交叉核對" },
     } },
   { key = "poh", label = "治療禱言", class = "PRIEST", kind = "direct", group = true, groupModel = "full_each", maxTargets = 5,
